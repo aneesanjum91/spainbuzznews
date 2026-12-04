@@ -13,7 +13,7 @@ export function TopBar({ articles }: { articles: Article[] }) {
   return (
     <div className="toolbar-area toolbar-area-one">
       <div className="container">
-        <div className="row">
+        <div className="row w-full">
           <div className="col-lg-6">
             <BreakingTicker articles={articles} />
           </div>

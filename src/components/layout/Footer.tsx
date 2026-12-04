@@ -32,11 +32,11 @@ function FooterHeading({ title }: { title: string }) {
       <div className="relative inline-block pb-2">
         <h3
           style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
-          className="!not-italic !font-bold !text-[16px] !leading-[20px] !text-[#FFFFFF] uppercase tracking-[0.04em] !m-0"
+          className="!not-italic !font-bold !text-[18px] !leading-[24px] !text-[#FFFFFF] uppercase tracking-[0.04em] !m-0"
         >
           {title}
         </h3>
-        <span className="block w-7 h-[2px] bg-[#009eed] mt-1.5" />
+        <span className="block w-[54px] h-[6px] bg-[#009eed]/50 mt-1.5" />
       </div>
     </div>
   );
@@ -109,7 +109,7 @@ function PostRowList({
           >
             <Link
               href={`/${article.slug}`}
-              className="w-[82px] h-[58px] shrink-0 overflow-hidden bg-[#181818] block"
+              className="w-[100px] h-[63px] lg:w-[125px] lg:h-[78px] shrink-0 overflow-hidden bg-[#181818] block"
             >
               <img
                 src={article.image}
@@ -121,7 +121,7 @@ function PostRowList({
             <div className="flex-1 min-w-0">
               <h4
                 style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
-                className="!not-italic !font-semibold !text-[14px] !leading-[19px] !text-[#FFFFFF] !m-0 line-clamp-2"
+                className="!not-italic !font-semibold !text-[15px] !leading-[21px] !text-[#FFFFFF] !m-0 line-clamp-2"
               >
                 <Link
                   href={`/${article.slug}`}
@@ -131,7 +131,7 @@ function PostRowList({
                 </Link>
               </h4>
 
-              <div className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[#b3b3b3]">
+              <div className="mt-1.5 flex items-center gap-1.5 text-[13px] text-[#b3b3b3]">
                 <svg
                   viewBox="0 0 16 16"
                   fill="currentColor"
@@ -158,18 +158,18 @@ export function Footer() {
         backgroundImage:
           'linear-gradient(to right, rgba(6, 6, 6, 0.72), rgba(10, 10, 10, 0.62)), url("/assets/uploads/2019/09/footer-bg.jpg")',
       }}
-      className="w-full bg-[#080808] bg-cover bg-center bg-no-repeat text-[#cccccc] border-t border-[#1f1f1f]"
+      className="w-full bg-[#080808] bg-cover bg-center bg-no-repeat text-[#cccccc]"
     >
       {/* Main 3-Column Footer */}
-      <div className="max-w-[1140px] mx-auto px-4 pt-12 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <div className="max-w-[1240px] mx-auto px-[15px] pt-[53px] pb-[32px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start min-[992px]:min-h-[399px]">
           {/* Column 1: Sobre nosotros */}
           <div className="min-w-0">
             <FooterHeading title="Sobre nosotros" />
 
             <p
               style={{ fontFamily: 'Roboto, "Roboto Local", Arial, sans-serif' }}
-              className="!not-italic !font-normal !text-[14px] !leading-[22px] !text-[#d1d5db] !m-0"
+              className="!not-italic my-10 !font-normal !text-[14px] !leading-[22px] !text-[#d1d5db] "
             >
               Darpan ofrece información actualizada sobre política, negocios, moda,
               salud, música, ciencia y deportes con rigor periodístico.
@@ -223,7 +223,7 @@ export function Footer() {
               </li>
             </ul>
 
-            <ul className="flex items-center gap-2.5 mt-4 !m-0 !p-0 list-none">
+            <ul className="flex items-center gap-2.5 mt-6  !p-0 list-none">
               {footerSocials.map((social) => (
                 <li key={social.label} className="!m-0 !p-0">
                   <a
@@ -256,7 +256,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-[#1e1e1e] bg-black/35">
-        <div className="max-w-[1140px] mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="max-w-[1240px] mx-auto min-h-[67px] px-[15px] py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <Link href="/" className="inline-flex items-center shrink-0">
             <img
               src="/assets/uploads/2019/09/logo-light.png"

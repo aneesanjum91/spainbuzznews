@@ -7,7 +7,7 @@ import { AuthorBox } from "./AuthorBox";
 import { RelatedPosts } from "./RelatedPosts";
 import { CommentsSection } from "./CommentsSection";
 import { ArticleSidebar } from "./ArticleSidebar";
-import { NewsletterWidget } from "@/components/shared/NewsletterWidget";
+import { HomeNewsletterSection } from "@/components/home/HomeNewsletterSection";
 
 export function ArticleView({ article }: { article: Article }) {
   const position = articles.findIndex((item) => item.slug === article.slug);
@@ -44,7 +44,7 @@ export function ArticleView({ article }: { article: Article }) {
           <CommentsSection title={article.title} initialCount={article.comments} />
         </div>
       </div>
-      <NewsletterWidget />
+      <HomeNewsletterSection />
     </article>
   );
 }

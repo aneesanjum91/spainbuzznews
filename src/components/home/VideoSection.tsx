@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { imageAspectRatio, type Article } from "@/data/articles";
 
 export function VideoSection({
@@ -11,19 +11,16 @@ export function VideoSection({
   title?: string;
 }) {
   const [activeVideo, setActiveVideo] = useState<Article | null>(null);
-  const [activeSlide, setActiveSlide] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   if (!posts.length) return null;
 
-  const visibleCount = Math.min(4, posts.length);
-  const totalSlides = Math.max(1, posts.length - visibleCount + 1);
-  const safeSlide = Math.min(activeSlide, totalSlides - 1);
-
   const move = (delta: number) => {
-    setActiveSlide((current) => {
-      const clamped = Math.min(current, totalSlides - 1);
-      return (clamped + delta + totalSlides) % totalSlides;
-    });
+    const track = trackRef.current;
+    if (!track) return;
+    const first = track.firstElementChild as HTMLElement | null;
+    const step = first ? first.offsetWidth + 20 : track.clientWidth;
+    track.scrollBy({ left: delta * step, behavior: "smooth" });
   };
 
   const embedUrl = (url?: string) => {
@@ -43,19 +40,16 @@ export function VideoSection({
     return url;
   };
 
-  const itemWidthPercent = 100 / visibleCount;
-
   return (
     <section
       style={{
         backgroundImage: 'url("/assets/uploads/2019/09/video-bg-1.jpg")',
       }}
-      className="relative w-full bg-[#07151c] bg-center bg-cover bg-no-repeat py-12 text-white overflow-x-clip"
+      className="full-news-sec relative w-full bg-[#07151c] bg-center bg-cover bg-no-repeat pt-[46px] pb-5 text-white overflow-x-clip"
     >
-      <div className="max-w-[1140px] mx-auto px-4">
-        {/* Heading + Square Carousel Arrow Buttons */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="relative inline-block pb-2">
+      <div className="mx-auto w-full max-w-[1240px] px-[15px]">
+        <div className="mb-[38px] flex items-center justify-between pr-[6px]">
+          <div className="relative inline-block" style={{ zIndex: 1 }}>
             <h2
               style={{
                 fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif',
@@ -64,83 +58,70 @@ export function VideoSection({
             >
               {title}
             </h2>
-            <span className="block w-8 h-[3px] bg-[#009eed] mt-1.5" />
+            <span
+              aria-hidden="true"
+              className="absolute left-[3px] bottom-[2px] h-[6px] w-[54px] bg-[#009eed] opacity-50"
+              style={{ zIndex: -1 }}
+            />
           </div>
 
-          {totalSlides > 1 && (
-            <div
-              className="flex items-center gap-1.5"
-              role="group"
-              aria-label="Controles de videos"
+          <div
+            className="flex items-center gap-2.5"
+            role="group"
+            aria-label="Controles de videos"
+          >
+            <button
+              type="button"
+              onClick={() => move(-1)}
+              aria-label="Video anterior"
+              className="w-5 h-5 flex items-center justify-center rounded-[3px] border border-[#dddddd] bg-white !text-[#222222] text-[12px] font-bold leading-none hover:!text-[#009eed] transition-colors cursor-pointer select-none"
             >
-              <button
-                type="button"
-                onClick={() => move(-1)}
-                aria-label="Video anterior"
-                className="w-6 h-6 flex items-center justify-center rounded-xs bg-white text-[#111111] text-[13px] font-bold leading-none hover:bg-[#009eed] hover:text-white transition-colors cursor-pointer select-none"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={() => move(1)}
-                aria-label="Video siguiente"
-                className="w-6 h-6 flex items-center justify-center rounded-xs bg-white text-[#111111] text-[13px] font-bold leading-none hover:bg-[#009eed] hover:text-white transition-colors cursor-pointer select-none"
-              >
-                ›
-              </button>
-            </div>
-          )}
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() => move(1)}
+              aria-label="Video siguiente"
+              className="w-5 h-5 flex items-center justify-center rounded-[3px] border border-[#dddddd] bg-white !text-[#222222] text-[12px] font-bold leading-none hover:!text-[#009eed] transition-colors cursor-pointer select-none"
+            >
+              ›
+            </button>
+          </div>
         </div>
 
-        {/* Images-Only Default, Black & White + Meta/Title on Hover */}
-        <div className="overflow-hidden" aria-live="polite">
+        <div className="-ml-[6px] w-full">
           <div
-            className="flex transition-transform duration-500 ease-in-out -mx-2.5"
-            style={{
-              transform: `translateX(-${safeSlide * itemWidthPercent}%)`,
-            }}
+            ref={trackRef}
+            className="flex gap-5 overflow-x-auto scroll-smooth pb-[30px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-live="polite"
           >
             {posts.map((article, index) => (
               <div
                 key={`${article.slug}-video-${index}`}
-                style={{
-                  flex: `0 0 ${itemWidthPercent}%`,
-                  maxWidth: `${itemWidthPercent}%`,
-                }}
-                className="px-2.5 shrink-0 min-w-0"
+                className="shrink-0 basis-full px-px min-[600px]:basis-[calc((100%-20px)/2)] min-[992px]:basis-[calc((100%-40px)/3)] min-[1200px]:basis-[calc((100%-60px)/4)]"
               >
                 <button
                   type="button"
                   aria-label={`Reproducir ${article.title}`}
                   onClick={() => setActiveVideo(article)}
-                  className="group relative block w-full h-[220px] sm:h-[250px] overflow-hidden bg-[#141414] p-0 border-0 text-left cursor-pointer"
+                  className="group relative block w-full overflow-hidden bg-[#141414] p-0 border-0 text-left cursor-pointer"
                 >
                   <img
                     src={article.image}
                     alt={article.title}
                     style={{ aspectRatio: imageAspectRatio(article.image) }}
-                    className="w-full h-full object-cover transition-all duration-300 group-hover:grayscale group-hover:scale-105"
+                    className="block w-full aspect-[5/6] object-cover transition-all duration-500 group-hover:grayscale group-hover:opacity-80"
                   />
 
-                  {/* Dark Overlay + Date, Author & Title Shown Only on Hover */}
-                  <div
-                    className="pointer-events-none absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/85 via-black/45 to-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  >
-                    <div className="flex items-center gap-3 text-[12px] text-[#e5e7eb] mb-1.5">
-                      <span>{article.date}</span>
-                      <span>{article.author}</span>
-                    </div>
-
-                    <h3
-                      style={{
-                        fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif',
-                      }}
-                      className="!not-italic !font-semibold !text-[16px] !leading-[22px] !text-[#FFFFFF] !m-0 line-clamp-2"
+                  <span className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-[30px] w-[30px] fill-[#009eed]"
                     >
-                      {article.title}
-                    </h3>
-                  </div>
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
                 </button>
               </div>
             ))}
@@ -148,7 +129,6 @@ export function VideoSection({
         </div>
       </div>
 
-      {/* Video Lightbox Modal */}
       {activeVideo && (
         <div
           role="dialog"

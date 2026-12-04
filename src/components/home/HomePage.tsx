@@ -5,7 +5,13 @@ import Link from "next/link";
 import { articles, imageAspectRatio, type Article } from "@/data/articles";
 import { homeImageBaseSlugs } from "@/data/homeImageMap";
 import { HeroGrid } from "@/components/home/HeroGrid";
-import { SectionCarousel, type SplitSlide } from "@/components/home/SectionCarousel";
+import { HomeNewsletterSection } from "@/components/home/HomeNewsletterSection";
+import { TrendingSection } from "@/components/home/TrendingSection";
+import { FashionSection } from "@/components/home/FashionSection";
+import { SportsSection } from "@/components/home/SportsSection";
+import { BusinessSection } from "@/components/home/BusinessSection";
+import { PoliticsSection } from "@/components/home/PoliticsSection";
+import { WorldSection } from "@/components/home/WorldSection";
 import { VideoSection } from "@/components/home/VideoSection";
 import {
   CategoriesWidget,
@@ -34,6 +40,11 @@ type BadgeName =
   | "Esquí"
   | "Guerra política"
   | "Mundo";
+
+type SplitSlide = {
+  lead: Article;
+  items: Article[];
+};
 
 const badges: Record<BadgeName, { label: string; color: string }> = {
   Negocios: { label: "Negocios", color: "#00b3eb" },
@@ -352,15 +363,15 @@ function OverlayGrid({
       : "grid-cols-1 md:grid-cols-2";
 
   return (
-    <div className={`grid ${gridColsClass} gap-6`}>
+    <div className={`grid ${gridColsClass} w-full gap-x-[30px] gap-y-[30px]`}>
       {posts.map((article, index) => (
         <article
           key={`${article.slug}-overlay-${index}`}
-          className="relative overflow-hidden bg-[#141414] group"
+          className="relative aspect-[760/670] overflow-hidden bg-[#141414] group"
         >
           <Link
             href={`/${article.slug}`}
-            className="block relative w-full h-[215px] sm:h-[235px] overflow-hidden"
+            className="absolute inset-0 block overflow-hidden"
           >
             <img
               src={article.image}
@@ -420,13 +431,13 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="w-full py-10">
-        <div className="max-w-[1140px] mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-            <div className="lg:col-span-8 min-w-0">
-              <SectionCarousel slides={trendingSlides} title="Tendencias" />
+      <section className="home-alter mfullcol responsive-col sm-mt0 vc_custom_1577702352524 trending-section">
+        <div className="container">
+          <div className="row">
+            <div className="vc_col-sm-8 min-w-0">
+              <TrendingSection slides={trendingSlides} />
             </div>
-            <div className="lg:col-span-4 min-w-0">
+            <div className="vc_col-sm-4 trending-sidebar min-w-0">
               <SocialLinks />
               <SmallAd />
             </div>
@@ -438,10 +449,10 @@ export function HomePage() {
         <div className="container">
           <div className="row">
             <div className="ipadc-pb60 vc_col-sm-8 vc_custom_1568198152123">
-              <SectionCarousel slides={fashionSlides} title="Moda y estilo de vida" variant="fashion" />
+              <FashionSection slides={fashionSlides} />
             </div>
             <div className="vc_col-sm-4 vc_custom_1568974645837 fashion-sidebar">
-              <PopularWidget posts={fashionPopular} title="Lo popular" />
+              <PopularWidget posts={fashionPopular} title="Lo popular" variant="grid" />
             </div>
           </div>
         </div>
@@ -452,16 +463,16 @@ export function HomePage() {
       <VideoSection posts={videoPosts} />
 
       <section className="home-alter ipad-fullwidth vc_custom_1568877659233 categories-section">
-        <div className="container">
-          <div className="row category-split-row">
-            <div className="ipadc-mb25 vc_col-sm-4 category-split-col">
-              <SectionCarousel slides={sportSlides} title="Deportes" variant="category" />
+        <div className="mx-auto w-full max-w-[1240px]">
+          <div className="flex flex-wrap">
+            <div className="category-split-col w-full px-[15px] pt-[35px] min-[992px]:w-1/3">
+              <SportsSection slides={sportSlides} />
             </div>
-            <div className="ipadc-mb25 vc_col-sm-4 category-split-col">
-              <SectionCarousel slides={businessSlides} title="Negocios" variant="category" />
+            <div className="category-split-col w-full px-[15px] pt-[35px] min-[992px]:w-1/3">
+              <BusinessSection slides={businessSlides} />
             </div>
-            <div className="vc_col-sm-4 category-split-col">
-              <SectionCarousel slides={politicsSlides} title="Política" variant="category" />
+            <div className="category-split-col w-full px-[15px] pt-[35px] min-[992px]:w-1/3">
+              <PoliticsSection slides={politicsSlides} />
             </div>
           </div>
         </div>
@@ -470,12 +481,12 @@ export function HomePage() {
       <AdRow className="home-alter vc_custom_1568976979210 ad-section ad-section-bottom" />
 
       <section className="home-alter ipad-fullwidth vc_custom_1568977057153 world-section">
-        <div className="container">
-          <div className="row">
-            <div className="ipadc-mb25 vc_col-sm-8 vc_custom_1568198152123">
-              <SectionCarousel slides={worldSlides} title="Noticias del mundo" />
+        <div className="mx-auto w-full max-w-[1240px]">
+          <div className="flex flex-wrap">
+            <div className="w-full px-[15px] min-[992px]:w-2/3">
+              <WorldSection slides={worldSlides} />
             </div>
-            <div className="vc_col-sm-4 vc_custom_1568974645837 world-sidebar">
+            <div className="w-full px-[15px] min-[992px]:w-1/3 min-[992px]:pl-[27px] min-[992px]:pr-[15px]">
               <MostViewsWidget posts={worldViews} title="Más vistas" />
             </div>
           </div>
@@ -483,38 +494,87 @@ export function HomePage() {
       </section>
 
       <section className="home-alter ipad-fullwidth vc_custom_1577784244939 latest-section">
-        <div className="container">
-          <div className="row">
-            <div className="vc_col-sm-8 vc_custom_1568626324338">
-              <div className="mb-5">
-                <div className="relative inline-block pb-2">
-                  <h2
-                    style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
-                    className="!not-italic !font-bold !text-[18px] !leading-[21.6px] !text-[#FFFFFF] uppercase tracking-[0.04em] !m-0"
-                  >
-                    Lo último
-                  </h2>
-                  <span className="block w-8 h-[3px] bg-[#009eed] mt-1.5" />
-                </div>
+        <div className="mx-auto w-full max-w-[1240px]">
+          <div className="flex flex-wrap">
+            <div className="w-full min-[992px]:w-2/3 px-[15px] pt-[35px]">
+              <div className="title_bar">
+                <h2
+                  style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
+                  className="title_cate_slide !text-[#FFFFFF]"
+                >
+                  Lo último
+                </h2>
               </div>
 
-              <OverlayGrid posts={visibleLatestPosts} columns={2} />
+              <div className="-mx-[15px] flex flex-wrap">
+                {visibleLatestPosts.map((article, index) => (
+                  <div
+                    key={`${article.slug}-latest-${index}`}
+                    className="mb-[30px] w-full px-[15px] min-[768px]:w-1/2"
+                  >
+                    <article className="group relative overflow-hidden rounded-[3px]">
+                      <Link href={`/${article.slug}`} className="block">
+                        <img
+                          src={article.image}
+                          alt={article.title}
+                          width={760}
+                          height={475}
+                          className="block h-auto w-full rounded-[3px] object-cover transition-all duration-500 group-hover:opacity-80 group-hover:grayscale"
+                        />
+                      </Link>
+
+                      {article.categoryName && (
+                        <Link
+                          href={`/category/${(article.category ?? article.categoryName).toLowerCase()}`}
+                          style={{ backgroundColor: article.categoryColor ?? "#009eed" }}
+                          className="absolute right-[15px] top-[13px] z-[100] inline-block rounded-[3px] px-[10px] py-[3px] text-[12px] uppercase leading-[21.6px] !text-[#FFFFFF]"
+                        >
+                          {article.categoryName}
+                        </Link>
+                      )}
+
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-b from-transparent to-black/80 px-[20px] pb-[25px] pt-[15px]">
+                        <div className="pointer-events-auto text-[14px] leading-[25.2px] text-[#CCCCCC]">
+                          <span className="mr-[12px]">{article.date}</span>
+                          <span>Por {article.author}</span>
+                        </div>
+                        <h3
+                          style={{
+                            fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif',
+                            fontSize: "22px",
+                            lineHeight: "32px",
+                            fontWeight: 600,
+                          }}
+                          className="pointer-events-auto !m-0 mb-[4px] mt-[4px] line-clamp-2"
+                        >
+                          <Link
+                            href={`/${article.slug}`}
+                            className="!text-[#FFFFFF] transition-colors hover:!text-[#009eed]"
+                          >
+                            {article.title}
+                          </Link>
+                        </h3>
+                      </div>
+                    </article>
+                  </div>
+                ))}
+              </div>
 
               {!showAllLatest && whatsNewPosts.length > 4 && (
-                <div className="mt-8 text-center">
+                <div className="text-center">
                   <button
                     type="button"
                     onClick={() => setShowAllLatest(true)}
                     style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
-                    className="inline-block bg-[#009eed] hover:bg-[#0086c9] !text-[#FFFFFF] text-[12px] font-bold uppercase tracking-wider px-6 py-3 rounded-[2px] border-0 transition-colors cursor-pointer"
+                    className="mt-[10px] inline-block cursor-pointer rounded-[3px] border border-[#009eed] bg-[#009eed] px-[55px] py-[15px] text-[13px] font-semibold uppercase leading-[23.4px] text-white transition-colors hover:border-[#1f2024] hover:bg-[#1f2024]"
                   >
                     Cargar más
                   </button>
                 </div>
               )}
             </div>
-            <div className="vc_col-sm-4 vc_custom_1568724713709 latest-sidebar">
-              <CategoriesWidget items={homeCategories} />
+            <div className="w-full pl-[27px] pr-[15px] pt-[35px] min-[992px]:w-1/3 max-[991px]:pl-[15px]">
+              <CategoriesWidget items={homeCategories} variant="home" />
             </div>
           </div>
         </div>
@@ -536,6 +596,7 @@ export function HomePage() {
           <OverlayGrid posts={editorPosts} columns={3} />
         </div>
       </section>
+      <HomeNewsletterSection />
     </main>
   );
 }

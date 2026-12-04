@@ -27,17 +27,17 @@ export function HeroGrid({ slides, mini }: { slides: Article[]; mini: Article[] 
 
   return (
     <div className="w-full min-w-0">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-2 min-[1300px]:grid-cols-[573px_1fr] gap-[30px] items-start lg:items-stretch">
         {/* Left Main Hero Carousel: Full color default, Black & White + Arrows on Hover */}
         {currentSlide && (
           <div
-            className="lg:col-span-6 relative overflow-hidden bg-[#141414] min-h-[340px] sm:min-h-[420px] lg:min-h-[468px] group"
+            className="relative overflow-hidden rounded-[10px] bg-[#141414] aspect-[690/579] group"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
           >
             <Link
               href={`/${currentSlide.slug}`}
-              className="block relative w-full h-full min-h-[340px] sm:min-h-[420px] lg:min-h-[468px] overflow-hidden"
+              className="block relative w-full h-full overflow-hidden"
             >
               <img
                 src={currentSlide.image}
@@ -104,7 +104,7 @@ export function HeroGrid({ slides, mini }: { slides: Article[]; mini: Article[] 
         )}
 
         {/* Right 2x3 Mini Grid: Black & White on Individual Card Hover */}
-        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-[15px] lg:h-full lg:grid-rows-3">
           {mini.slice(0, 6).map((article, index) => {
             const badgeText = article.categoryName ?? article.category;
             const badgeColor = article.categoryColor ?? "#009eed";
@@ -112,7 +112,7 @@ export function HeroGrid({ slides, mini }: { slides: Article[]; mini: Article[] 
             return (
               <article
                 key={`${article.slug}-grid-${index}`}
-                className="relative overflow-hidden bg-[#141414] h-[150px] group/mini"
+                className="relative overflow-hidden rounded-[10px] bg-[#141414] aspect-[760/395] lg:aspect-auto lg:h-full group/mini"
               >
                 <Link
                   href={`/${article.slug}`}

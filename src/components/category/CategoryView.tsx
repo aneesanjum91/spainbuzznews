@@ -3,7 +3,7 @@ import type { Article } from "@/data/articles";
 import type { Category } from "@/data/categories";
 import { ArticleSidebar } from "@/components/article/ArticleSidebar";
 import { CategoryBadge } from "@/components/shared/CategoryBadge";
-import { NewsletterWidget } from "@/components/shared/NewsletterWidget";
+import { HomeNewsletterSection } from "@/components/home/HomeNewsletterSection";
 import { CategoryCarousel } from "./CategoryCarousel";
 
 export function CategoryView({ category, articles }: { category: Category; articles: Article[] }) {
@@ -77,7 +77,7 @@ export function CategoryView({ category, articles }: { category: Category; artic
         </div>
       </section>
 
-      <NewsletterWidget />
+      <HomeNewsletterSection />
     </>
   );
 }

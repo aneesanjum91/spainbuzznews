@@ -1960,6 +1960,15 @@ select {
   min-width: 0;
 }
 
+@media (min-width: 992px) {
+  .article-page-layout .article-sidebar,
+  .category-layout .category-sidebar {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+}
+
 .category-carousel {
   position: relative;
   margin-bottom: 40px;
@@ -4623,7 +4632,7 @@ select {
 
 .category-widget-list li a {
   display: block;
-  padding: 11px 50px 11px 25px;
+  padding: 5px 50px 5px 25px;
   color: #ffffff;
   font-size: 18px;
   line-height: 26px;
@@ -4998,37 +5007,43 @@ select {
 }
 
 @media (min-width: 576px) {
-  .home-reference-page .container {
+  .home-reference-page .container,
+  .site-container {
     max-width: 540px;
   }
 }
 
 @media (min-width: 768px) {
-  .home-reference-page .container {
+  .home-reference-page .container,
+  .site-container {
     max-width: 720px;
   }
 }
 
 @media (min-width: 992px) {
-  .home-reference-page .container {
+  .home-reference-page .container,
+  .site-container {
     max-width: 960px;
   }
 }
 
 @media (min-width: 1200px) {
-  .home-reference-page .container {
+  .home-reference-page .container,
+  .site-container {
     max-width: 1140px;
   }
 }
 
 @media only screen and (min-width: 1300px) {
-  .home-reference-page .container {
+  .home-reference-page .container,
+  .site-container {
     max-width: 1240px;
   }
 }
 
 @media only screen and (min-width: 1500px) {
-  .home-reference-page .container {
+  .home-reference-page .container,
+  .site-container {
     max-width: 1440px;
   }
 }

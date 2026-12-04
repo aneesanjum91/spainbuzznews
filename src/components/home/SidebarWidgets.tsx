@@ -144,20 +144,20 @@ function MobileSingleColumnPosts({ posts }: { posts: Article[] }) {
 
 export function SocialLinks() {
   return (
-    <div className="w-full bg-[#111111] p-1 border border-[#262626]">
-      <ul className="grid grid-cols-3 gap-1 !m-0 !p-0 list-none">
+    <div className="w-full mb-10">
+      <ul className="grid grid-cols-3 gap-px !m-0 !p-0 list-none">
         {socialLinks.map((social) => {
           const content = (
             <div
-              className={`${social.bgClass} flex flex-col items-center justify-center h-[84px] sm:h-[88px] px-2 text-white transition-opacity duration-200 hover:opacity-90`}
+              className={`${social.bgClass} flex h-full min-h-[92px] flex-col items-center justify-center px-2 py-[25px] text-white transition-opacity duration-200 hover:opacity-80`}
             >
               <span
-                className="flex items-center justify-center leading-none mb-2"
+                className="flex items-center justify-center leading-none"
                 aria-hidden="true"
               >
                 {social.icon}
               </span>
-              <span className="text-[12px] font-medium leading-tight tracking-wide text-center">
+              <span className="mt-1.5 block text-[15px] leading-[23px] text-white">
                 {social.label}
               </span>
             </div>
@@ -196,18 +196,18 @@ export function SmallAd() {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="mt-5 w-full bg-[#111111] p-2 border border-[#262626]">
+    <div className="w-full">
       <Link
         href="/blog"
         aria-label="Publicidad"
-        className="block w-full overflow-hidden"
+        className="block w-full text-center"
       >
         {!imgError ? (
           <img
             src="/assets/uploads/2019/09/small-ads.png"
             alt="Oferta especial de plantilla de noticias y revista"
             onError={() => setImgError(true)}
-            className="w-full h-[200px] sm:h-[215px] object-cover block"
+            className="w-full h-auto block"
           />
         ) : (
           <div
@@ -305,12 +305,70 @@ export function PopularWidget({
   posts,
   articles: propArticles,
   title = "Lo popular",
+  variant = "list",
 }: {
   posts?: Article[];
   articles?: Article[];
   title?: string;
+  variant?: "list" | "grid";
 }) {
   const items = (posts ?? propArticles ?? articles.slice(0, 4)).slice(0, 4);
+
+  if (variant === "grid") {
+    return (
+      <div className="w-full">
+        <div className="relative inline-block mb-[33px]" style={{ zIndex: 1 }}>
+          <h4
+            style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
+            className="!not-italic !font-semibold !text-[18px] !leading-[21.6px] !text-[#FFFFFF] uppercase tracking-[0.04em] !m-0"
+          >
+            {title}
+          </h4>
+          <span
+            aria-hidden="true"
+            className="absolute left-[2px] bottom-[2px] h-[6px] w-[54px] bg-[#009eed] opacity-50"
+            style={{ zIndex: -1 }}
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-[30px] gap-y-5 pb-5">
+          {items.map((article) => (
+            <article
+              key={`${article.slug}-popular-grid`}
+              className="min-w-0 group"
+            >
+              <Link
+                href={`/${article.slug}`}
+                className="block w-full aspect-[720/570] overflow-hidden rounded-[3px] bg-[#181818]"
+              >
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105 group-hover:grayscale"
+                />
+              </Link>
+
+              <div className="mt-[14px] text-[14px] leading-[25.2px] text-[#cccccc]">
+                {article.date}
+              </div>
+
+              <h3
+                style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
+                className="!not-italic !font-semibold !text-[18px] !leading-[25px] !text-[#FFFFFF] !mt-0 !mb-0 line-clamp-3"
+              >
+                <Link
+                  href={`/${article.slug}`}
+                  className="!text-[#FFFFFF] hover:!text-[#009eed] transition-colors"
+                >
+                  {article.title}
+                </Link>
+              </h3>
+            </article>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full bg-[#111111] p-4 border border-[#262626]">
@@ -333,12 +391,61 @@ export function MostViewsWidget({
   const items = (posts ?? articles.slice(0, 4)).slice(0, 4);
 
   return (
-    <div className="w-full bg-[#111111] p-4 border border-[#262626]">
-      <WidgetHeading title={title} />
-      <MobileSingleColumnPosts posts={items} />
-      <div className="hidden md:block">
-        <WidgetList posts={items} />
+    <div className="most-views-post popular-news style2 w-full min-[992px]:flex min-[992px]:h-full min-[992px]:flex-col">
+      <div className="rs-heading style2 relative mb-[26px]">
+        <h4
+          style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
+          className="relative z-10 !m-0 !text-[18px] !font-semibold !leading-[21.6px] !text-[#FFFFFF] uppercase"
+        >
+          {title}
+        </h4>
+        <span
+          aria-hidden="true"
+          className="absolute bottom-[2px] left-[2px] h-[6px] w-[54px] bg-[#009eed] opacity-50"
+        />
       </div>
+
+      <ul className="recent-popular-widget !m-0 !list-none !p-0 min-[992px]:flex min-[992px]:flex-1 min-[992px]:flex-col min-[992px]:justify-between">
+        {items.map((article, index) => (
+          <li
+            key={`${article.slug}-most-viewed-${index}`}
+            className={`blog-poular col2 show-featured flex w-full items-center !border-0 min-[992px]:!mb-0 min-[992px]:!mt-0 min-[992px]:!p-0 ${
+              index > 0 ? "mt-[15px]" : ""
+            }`}
+          >
+            <Link
+              href={`/${article.slug}`}
+              className="group block w-[45%] shrink-0 pr-[15px]"
+            >
+              <img
+                src={article.image}
+                alt={article.title}
+                style={{ aspectRatio: imageAspectRatio(article.image) }}
+                className="block h-auto w-full rounded-[3px] object-cover transition-all duration-500 group-hover:grayscale"
+              />
+            </Link>
+
+            <div className="w-[55%] min-w-0 pr-[15px]">
+              <div className="text-[14px] leading-[25.2px] text-[#CCCCCC]">
+                <span>{article.date}</span>
+                <span className="ml-[10px]">{article.author}</span>
+              </div>
+
+              <h3
+                style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
+                className="!m-0 mt-[4px] line-clamp-3"
+              >
+                <Link
+                  href={`/${article.slug}`}
+                  className="text-[18px] font-semibold leading-[28px] !text-[#FFFFFF] transition-colors hover:!text-[#009eed]"
+                >
+                  {article.title}
+                </Link>
+              </h3>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -365,10 +472,50 @@ export function RecentPostsWidget({
 
 export function CategoriesWidget({
   items = defaultCategories,
+  variant = "card",
 }: {
   items?: CategoryItem[];
+  variant?: "card" | "home";
 }) {
   const list = items ?? defaultCategories;
+
+  if (variant === "home") {
+    return (
+      <div className="list_cat cat_style2 w-full">
+        <div className="title_bar">
+          <h2
+            style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
+            className="title_cate_slide !text-[#FFFFFF]"
+          >
+            Categorías
+          </h2>
+        </div>
+        <ul className="category-widget-list !m-0 !list-none !p-0">
+          {list.map((category, index) => (
+            <li
+              key={category.slug}
+              style={{ backgroundColor: category.color }}
+              className={`relative overflow-hidden rounded-[3px] py-[11px] pl-[25px] pr-[18px] text-right leading-[30px] transition-opacity hover:opacity-80 ${
+                index > 0 ? "mt-[15px]" : ""
+              }`}
+            >
+              <Link
+                href={`/category/${category.slug}`}
+                style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
+                className="float-left text-[15px] font-semibold uppercase leading-[30px] text-white"
+              >
+                {category.name}
+              </Link>
+              <span className="inline-block h-[30px] w-[30px] rounded-full bg-white text-center text-[13px] leading-[30px] text-[#555555] opacity-80">
+                {category.count}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <div className="w-full bg-[#111111] p-4 border border-[#262626]">
       <WidgetHeading title="Categorías" />
