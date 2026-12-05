@@ -17,23 +17,6 @@ export const navigation: NavItem[] = [
     ],
   },
   {
-    label: "Páginas",
-    href: "/gallery-style-1",
-    children: [
-      { label: "Galería uno", href: "/gallery-style-1" },
-      { label: "Galería dos", href: "/gallery-style-2" },
-      { label: "Galería tres", href: "/gallery-style-3" },
-      {
-        label: "Autor",
-        href: "/author",
-        children: [
-          { label: "Autor", href: "/author" },
-          { label: "Perfil del autor", href: "/author/admin" },
-        ],
-      },
-    ],
-  },
-  {
     label: "Mundo",
     href: "/category/world",
     columns: 5,
@@ -70,7 +53,7 @@ export const navigation: NavItem[] = [
       { id: "menu-item-2968", label: "Toque de queda en Sri Lanka", href: "/lanka-town-under-curfew-anti-muslim", image: "/images/uploads/2019/01/6-300x172.jpg" },
     ],
   },
-  { label: "Música", href: "/category/music" },
+  { label: "Espectáculos", href: "/category/music" },
   { label: "Ciencia", href: "/category/science" },
   {
     label: "Salud",
@@ -84,6 +67,8 @@ export const navigation: NavItem[] = [
       { id: "menu-item-2970", label: "Las mejores películas de 2018", href: "/best-movies-of-2018-ranked", image: "/images/uploads/2018/12/health_9-1-300x172.jpg" },
     ],
   },
+  { label: "Estilo de vida", href: "/category/lifestyle" },
+  { label: "Tendencias", href: "/category/trending" },
 ];
 
 export const footerLinks = [

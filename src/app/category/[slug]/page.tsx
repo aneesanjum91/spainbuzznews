@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { categories, getCategory } from "@/data/categories";
-import { getArticlesByCategory } from "@/data/articles";
+import { getArticlesByCategory, getPopularArticles } from "@/data/articles";
 import { CategoryView } from "@/components/category/CategoryView";
 
 export const instant = false;
@@ -20,7 +20,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const category = categories.find((item) => item.slug === slug);
   if (!category) notFound();
-  const items = getArticlesByCategory(slug);
+  const items = slug === "trending" ? getPopularArticles(12) : getArticlesByCategory(slug);
 
   return <CategoryView category={category} articles={items} />;
 }

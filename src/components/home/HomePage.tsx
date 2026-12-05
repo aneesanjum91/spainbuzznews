@@ -31,7 +31,7 @@ type BadgeName =
   | "Moda"
   | "Salud"
   | "Estilo de vida"
-  | "Música"
+  | "Espectáculos"
   | "Política"
   | "Ciencia"
   | "Deportes"
@@ -52,7 +52,7 @@ const badges: Record<BadgeName, { label: string; color: string }> = {
   Moda: { label: "Moda", color: "#e20346" },
   Salud: { label: "Salud", color: "#a007d2" },
   "Estilo de vida": { label: "Estilo de vida", color: "#c8003b" },
-  Música: { label: "Música", color: "#fc1616" },
+  Espectáculos: { label: "Espectáculos", color: "#fc1616" },
   Política: { label: "Política", color: "#e45d0b" },
   Ciencia: { label: "Ciencia", color: "#0795df" },
   Deportes: { label: "Deportes", color: "#f2b500" },
@@ -108,7 +108,7 @@ const heroMini = [
   hp("2018/12/sports_1-1-760x395.jpg", "Críquet"),
   hp("2019/01/6-760x395.jpg", "Política"),
   hp("2019/09/5-760x395.jpg", "Estilo de vida"),
-  hp("2019/09/music_1-760x395.jpg", "Música"),
+  hp("2019/09/music_1-760x395.jpg", "Espectáculos"),
   hp("2018/12/40-760x395.jpg", "Ciencia"),
   hp("2019/09/3-760x395.jpg", "Moda"),
 ];
@@ -144,11 +144,11 @@ const trendingSlides = [
     ["2018/12/46-720x570.jpg", "Mercados"],
     ["2018/12/39-720x570.jpg", "Mercados"],
   ]),
-  slide("2019/01/music_4-760x475.jpg", "Música", [
-    ["2019/09/music_1-720x570.jpg", "Música"],
-    ["2019/01/music_2.-720x570.jpg", "Música"],
-    ["2019/01/tech1-720x570.jpg", "Música"],
-    ["2018/12/music_7-720x570.jpg", "Música"],
+  slide("2019/01/music_4-760x475.jpg", "Espectáculos", [
+    ["2019/09/music_1-720x570.jpg", "Espectáculos"],
+    ["2019/01/music_2.-720x570.jpg", "Espectáculos"],
+    ["2019/01/tech1-720x570.jpg", "Espectáculos"],
+    ["2018/12/music_7-720x570.jpg", "Espectáculos"],
   ]),
   slide("2018/12/politics_5-1-760x475.jpg", "Política", [
     ["2019/01/6-720x570.jpg", "Política"],
@@ -271,11 +271,11 @@ const worldSlides = [
     ["2019/09/29-720x570.jpg", "Estilo de vida"],
     ["2019/09/28-720x570.jpg", "Estilo de vida"],
   ]),
-  slide("2019/01/music_4-760x475.jpg", "Música", [
-    ["2019/09/music_1-720x570.jpg", "Música"],
-    ["2019/01/music_2.-720x570.jpg", "Música"],
-    ["2019/01/tech1-720x570.jpg", "Música"],
-    ["2018/12/music_7-720x570.jpg", "Música"],
+  slide("2019/01/music_4-760x475.jpg", "Espectáculos", [
+    ["2019/09/music_1-720x570.jpg", "Espectáculos"],
+    ["2019/01/music_2.-720x570.jpg", "Espectáculos"],
+    ["2019/01/tech1-720x570.jpg", "Espectáculos"],
+    ["2018/12/music_7-720x570.jpg", "Espectáculos"],
   ]),
   slide("2018/12/politics_5-1-760x475.jpg", "Política", [
     ["2019/01/6-720x570.jpg", "Política"],
@@ -322,7 +322,7 @@ const whatsNewPosts = [
 const editorPosts = [
   p("2019/09/3-760x670.jpg", "Negocios"),
   p("2019/01/6-760x670.jpg", "Política"),
-  p("2019/01/tech1-760x670.jpg", "Música"),
+  p("2019/01/tech1-760x670.jpg", "Espectáculos"),
   p("2018/12/20-760x670.jpg", "Negocios"),
   p("2018/12/world_2-1-760x670.jpg", "Mundo"),
   p("2018/12/10-760x670.jpg", "Salud"),
@@ -333,11 +333,12 @@ const homeCategories = [
   { slug: "fashion", name: "Moda", color: "#e20346", count: 5 },
   { slug: "health", name: "Salud", color: "#a007d2", count: 17 },
   { slug: "lifestyle", name: "Estilo de vida", color: "#c8003b", count: 5 },
-  { slug: "music", name: "Música", color: "#fc1616", count: 9 },
+  { slug: "music", name: "Espectáculos", color: "#fc1616", count: 9 },
   { slug: "politics", name: "Política", color: "#e45d0b", count: 11 },
   { slug: "science", name: "Ciencia", color: "#0795df", count: 5 },
   { slug: "sports", name: "Deportes", color: "#f2b500", count: 21 },
   { slug: "world", name: "Mundo", color: "#0aa821", count: 16 },
+  { slug: "trending", name: "Tendencias", color: "#fc1515", count: 12 },
 ];
 
 function AdRow({ className }: { className: string }) {

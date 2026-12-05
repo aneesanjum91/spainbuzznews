@@ -23,13 +23,6 @@ const menuMeta: MenuMeta[] = [
     hasChildren: true,
   },
   {
-    id: "menu-item-1183",
-    type: "custom",
-    object: "custom",
-    extra: "",
-    hasChildren: true,
-  },
-  {
     id: "menu-item-19",
     type: "taxonomy",
     object: "category",
@@ -71,6 +64,8 @@ const menuMeta: MenuMeta[] = [
     columns: 5,
     hasChildren: true,
   },
+  { id: "menu-item-3401", type: "taxonomy", object: "category", extra: "" },
+  { id: "menu-item-3402", type: "taxonomy", object: "category", extra: "" },
 ];
 
 const subMenuIds: Record<string, string> = {

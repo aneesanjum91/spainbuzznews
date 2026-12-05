@@ -172,7 +172,7 @@ export function Footer() {
               className="!not-italic my-10 !font-normal !text-[14px] !leading-[22px] !text-[#d1d5db] "
             >
               Darpan ofrece información actualizada sobre política, negocios, moda,
-              salud, música, ciencia y deportes con rigor periodístico.
+              salud, espectáculos, ciencia y deportes con rigor periodístico.
             </p>
 
             <ul className="flex flex-col gap-2.5 mt-4 !m-0 !p-0 list-none text-[13.5px] text-[#d1d5db]">

@@ -46,7 +46,7 @@ export const categories: Category[] = [
   },
   {
     slug: "music",
-    name: "Música",
+    name: "Espectáculos",
     color: "#fc1616",
     count: 9,
     description: "Lanzamientos, conciertos y artistas.",
@@ -110,6 +110,13 @@ export const categories: Category[] = [
     color: "#0aa821",
     count: 14,
     description: "Noticias internacionales y sociedad global.",
+  },
+  {
+    slug: "trending",
+    name: "Tendencias",
+    color: "#fc1515",
+    count: 12,
+    description: "Las noticias más leídas y comentadas del momento.",
   },
 ];
 

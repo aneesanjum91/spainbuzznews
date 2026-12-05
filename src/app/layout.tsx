@@ -7,7 +7,7 @@ import { ScrollTop } from "@/components/shared/ScrollTop";
 export const metadata: Metadata = {
   title: "Darpan | Noticias y actualidad en español",
   description:
-    "Portal de noticias de actualidad: mundo, política, negocios, deportes, salud, música, ciencia y estilo de vida.",
+    "Portal de noticias de actualidad: mundo, política, negocios, deportes, salud, espectáculos, ciencia y estilo de vida.",
   metadataBase: new URL("https://darpan.local"),
   openGraph: {
     locale: "es_ES",
