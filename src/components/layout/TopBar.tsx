@@ -5,7 +5,7 @@ import type { Article } from "@/data/articles";
 const topMenu = [
   { id: "menu-item-23", label: "Negocios", href: "/category/business" },
   { id: "menu-item-24", label: "Salud", href: "/category/health" },
-  { id: "menu-item-25", label: "Espectáculos", href: "/category/music" },
+  { id: "menu-item-25", label: "Espectáculos", href: "/category/showbiz" },
   { id: "menu-item-26", label: "Política", href: "/category/politics" },
 ];
 

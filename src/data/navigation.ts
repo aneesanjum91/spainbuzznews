@@ -53,7 +53,7 @@ export const navigation: NavItem[] = [
       { id: "menu-item-2968", label: "Toque de queda en Sri Lanka", href: "/lanka-town-under-curfew-anti-muslim", image: "/images/uploads/2019/01/6-300x172.jpg" },
     ],
   },
-  { label: "Espectáculos", href: "/category/music" },
+  { label: "Espectáculos", href: "/category/showbiz" },
   { label: "Ciencia", href: "/category/science" },
   {
     label: "Salud",

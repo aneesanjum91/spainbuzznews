@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { categories, getCategory } from "@/data/categories";
 import { getArticlesByCategory, getPopularArticles } from "@/data/articles";
 import { CategoryView } from "@/components/category/CategoryView";
@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === "music") redirect("/category/showbiz");
   const category = categories.find((item) => item.slug === slug);
   if (!category) notFound();
   const items = slug === "trending" ? getPopularArticles(12) : getArticlesByCategory(slug);

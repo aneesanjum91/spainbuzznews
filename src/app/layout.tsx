@@ -17,8 +17,10 @@ export const metadata: Metadata = {
     description: "Las noticias más relevantes, con contexto y rigor periodístico.",
     type: "website",
   },
-  icons:{
-    icon: "/favicon.png",
+  icons: {
+    icon: "/favicon.png?v=2",
+    shortcut: "/favicon.png?v=2",
+    apple: "/favicon.png?v=2",
   },
 };
 

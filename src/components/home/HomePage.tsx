@@ -333,7 +333,7 @@ const homeCategories = [
   { slug: "fashion", name: "Moda", color: "#e20346", count: 5 },
   { slug: "health", name: "Salud", color: "#a007d2", count: 17 },
   { slug: "lifestyle", name: "Estilo de vida", color: "#c8003b", count: 5 },
-  { slug: "music", name: "Espectáculos", color: "#fc1616", count: 9 },
+  { slug: "showbiz", name: "Espectáculos", color: "#fc1616", count: 9 },
   { slug: "politics", name: "Política", color: "#e45d0b", count: 11 },
   { slug: "science", name: "Ciencia", color: "#0795df", count: 5 },
   { slug: "sports", name: "Deportes", color: "#f2b500", count: 21 },

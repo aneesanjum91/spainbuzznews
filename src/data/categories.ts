@@ -45,7 +45,7 @@ export const categories: Category[] = [
     description: "Viajes, hogar, gastronomía y ocio.",
   },
   {
-    slug: "music",
+    slug: "showbiz",
     name: "Espectáculos",
     color: "#fc1616",
     count: 9,
