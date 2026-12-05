@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollTop } from "@/components/shared/ScrollTop";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Darpan | Noticias y actualidad en español",
@@ -24,10 +26,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="es">
       <body>
-        <Header />
-        <main className="site-main">{children}</main>
-        <Footer />
-        <ScrollTop />
+        <Suspense fallback={<div className="min-h-screen bg-black" />}>
+          <SiteChrome header={<Header />} footer={<Footer />} scrollTop={<ScrollTop />}>
+            {children}
+          </SiteChrome>
+        </Suspense>
       </body>
     </html>
   );
