@@ -1,12 +1,22 @@
 import Link from "next/link";
-import { articles, getPopularArticles } from "@/data/articles";
+import { getAllArticles, getPopularArticlesFromDB } from "@/lib/queries";
 import { PostCard } from "@/components/shared/PostCard";
 import { PopularWidget, CategoriesWidget } from "@/components/home/SidebarWidgets";
 import { Pagination } from "@/components/shared/Pagination";
 
-export const metadata = { title: "Blog | Darpan", description: "Todas las noticias y reportajes publicados en Darpan." };
+export const instant = false;
 
-export default function BlogPage() {
+export const metadata = {
+  title: "Blog | Darpan",
+  description: "Todas las noticias y reportajes publicados en Darpan.",
+};
+
+export default async function BlogPage() {
+  const [articles, popular] = await Promise.all([
+    getAllArticles(),
+    getPopularArticlesFromDB(6),
+  ]);
+
   return (
     <>
       <div className="breadcrumbs">
@@ -31,7 +41,7 @@ export default function BlogPage() {
             <Pagination basePath="/blog" total={4} />
           </div>
           <aside>
-            <PopularWidget articles={getPopularArticles(6)} />
+            <PopularWidget articles={popular} />
             <CategoriesWidget />
           </aside>
         </div>

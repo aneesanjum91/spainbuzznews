@@ -15,9 +15,10 @@ export function SiteChrome({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const isDashboard = pathname?.startsWith("/dashboard");
+  const isIsolatedRoute =
+    pathname?.startsWith("/dashboard") || pathname?.startsWith("/auth");
 
-  if (isDashboard) {
+  if (isIsolatedRoute) {
     return <>{children}</>;
   }
 

@@ -9,10 +9,23 @@ import { CommentsSection } from "./CommentsSection";
 import { ArticleSidebar } from "./ArticleSidebar";
 import { HomeNewsletterSection } from "@/components/home/HomeNewsletterSection";
 
-export function ArticleView({ article }: { article: Article }) {
+export function ArticleView({
+  article,
+  relatedArticles,
+  previousArticle,
+  nextArticle,
+}: {
+  article: Article;
+  relatedArticles?: Article[];
+  previousArticle?: Article;
+  nextArticle?: Article;
+}) {
   const position = articles.findIndex((item) => item.slug === article.slug);
-  const previous = position > 0 ? articles[position - 1] : articles[articles.length - 1];
-  const next = position < articles.length - 1 ? articles[position + 1] : articles[0];
+  const previous =
+    previousArticle ?? (position > 0 ? articles[position - 1] : articles[articles.length - 1]);
+  const next =
+    nextArticle ?? (position < articles.length - 1 ? articles[position + 1] : articles[0]);
+  const related = relatedArticles ?? getRelatedArticles(article);
 
   return (
     <article className="single">
@@ -40,7 +53,7 @@ export function ArticleView({ article }: { article: Article }) {
             </Link>
           </div>
           <AuthorBox article={article} />
-          <RelatedPosts articles={getRelatedArticles(article)} />
+          <RelatedPosts articles={related} />
           <CommentsSection title={article.title} initialCount={article.comments} />
         </div>
       </div>

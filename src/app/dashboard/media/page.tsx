@@ -30,9 +30,9 @@ export default function DashboardMediaPage() {
   const copyPath = async (src: string) => {
     try {
       await navigator.clipboard.writeText(src);
-      toast.success("Ruta copiada al portapapeles.");
+      toast.success("Path copied to clipboard.");
     } catch {
-      toast.error("No se pudo copiar la ruta.");
+      toast.error("Failed to copy path.");
     }
   };
 
@@ -44,11 +44,11 @@ export default function DashboardMediaPage() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar imagen por nombre o categoría…"
+            placeholder="Search image by name or category…"
             className="w-full rounded-lg border border-[#1f2024] bg-[#0b0b0d] pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-[#009eed] focus:outline-none"
           />
         </div>
-        <span className="text-xs text-zinc-400">{mediaItems.length} archivos multimedia</span>
+        <span className="text-xs text-zinc-400">{mediaItems.length} media files</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -75,7 +75,7 @@ export default function DashboardMediaPage() {
                 className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1f2024] bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-200 hover:border-[#009eed] hover:text-white transition-colors cursor-pointer"
               >
                 <Copy className="h-3.5 w-3.5" />
-                <span>Copiar ruta</span>
+                <span>Copy path</span>
               </button>
             </div>
           </div>

@@ -22,7 +22,7 @@ export default function DashboardSettingsPage() {
       commentsEnabled,
       articlesPerPage: Number(articlesPerPage) || 12,
     });
-    toast.success("Configuración guardada (modo local).");
+    toast.success("Settings saved (local mode).");
   };
 
   return (
@@ -31,10 +31,10 @@ export default function DashboardSettingsPage() {
         onSubmit={handleSubmit}
         className="lg:col-span-2 rounded-xl border border-[#1f2024] bg-[#0b0b0d] p-5 space-y-5"
       >
-        <h2 className="!m-0 !text-base !font-semibold !text-white">Ajustes generales del portal</h2>
+        <h2 className="!m-0 !text-base !font-semibold !text-white">General Portal Settings</h2>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">Título del sitio</label>
+          <label className="block text-xs text-zinc-400 mb-1.5">Site Title</label>
           <input
             value={siteTitle}
             onChange={(e) => setSiteTitle(e.target.value)}
@@ -43,7 +43,7 @@ export default function DashboardSettingsPage() {
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">Descripción meta (SEO)</label>
+          <label className="block text-xs text-zinc-400 mb-1.5">Meta Description (SEO)</label>
           <textarea
             rows={3}
             value={siteDescription}
@@ -53,7 +53,7 @@ export default function DashboardSettingsPage() {
         </div>
 
         <div>
-          <label className="block text-xs text-zinc-400 mb-1.5">Noticias por página en archivos</label>
+          <label className="block text-xs text-zinc-400 mb-1.5">Posts per page in archives</label>
           <input
             type="number"
             min={4}
@@ -72,7 +72,7 @@ export default function DashboardSettingsPage() {
               onChange={(e) => setBreakingTickerEnabled(e.target.checked)}
               className="h-4 w-4 accent-[#009eed]"
             />
-            <span>Mostrar barra de Últimas noticias en la cabecera</span>
+            <span>Show Breaking News ticker in header</span>
           </label>
 
           <label className="flex items-center gap-3 text-sm text-zinc-200 cursor-pointer">
@@ -82,7 +82,7 @@ export default function DashboardSettingsPage() {
               onChange={(e) => setCommentsEnabled(e.target.checked)}
               className="h-4 w-4 accent-[#009eed]"
             />
-            <span>Habilitar sección de comentarios en los artículos</span>
+            <span>Enable comments section on articles</span>
           </label>
         </div>
 
@@ -91,26 +91,20 @@ export default function DashboardSettingsPage() {
           className="inline-flex items-center gap-2 rounded-lg bg-[#009eed] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0086c9] transition-colors cursor-pointer"
         >
           <Save className="h-4 w-4" />
-          <span>Guardar cambios</span>
+          <span>Save changes</span>
         </button>
       </form>
 
       <aside className="rounded-xl border border-[#1f2024] bg-[#0b0b0d] p-5 space-y-4 h-fit">
-        <div className="flex items-center gap-2 text-amber-400">
+        <div className="flex items-center gap-2 text-emerald-400">
           <Database className="h-5 w-5" />
-          <h2 className="!m-0 !text-base !font-semibold !text-white">Conexión a Base de Datos</h2>
+          <h2 className="!m-0 !text-base !font-semibold !text-white">Database Connected</h2>
         </div>
         <p className="text-xs leading-relaxed text-zinc-400">
-          Actualmente el panel funciona en <strong className="text-zinc-200">Fase 1 (modo local)</strong> usando los datos de <code className="text-zinc-200">src/data/</code>.
+          The dashboard is connected to <strong className="text-zinc-200">MongoDB Atlas</strong> (<code className="text-zinc-200">darpan_news_dev</code>).
         </p>
-        <div className="rounded-lg bg-zinc-950 border border-[#1f2024] p-3 text-xs font-mono text-zinc-300 space-y-1">
-          <div>USE_DATABASE=true</div>
-          <div>MONGO_URI=mongodb+srv://...</div>
-          <div>NEXTAUTH_SECRET=...</div>
-          <div>NEXTAUTH_URL=http://localhost:3000</div>
-        </div>
         <p className="text-xs leading-relaxed text-zinc-400">
-          En la <strong className="text-zinc-200">Fase 2</strong>, al activar estas variables e incorporar Mongoose + NextAuth, las altas, ediciones y borrados se guardarán en MongoDB.
+          All posts, categories, and settings changes are persisted via authenticated API routes (<code className="text-zinc-200">/api/*</code>).
         </p>
       </aside>
     </div>

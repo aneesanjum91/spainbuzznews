@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { toast } from "sonner";
 import { articles as seedArticles, type Article } from "@/data/articles";
 import { categories as seedCategories, type Category } from "@/data/categories";
 
@@ -16,13 +17,14 @@ type DashboardContextValue = {
   posts: Article[];
   categories: Category[];
   settings: DashboardSettings;
-  addPost: (post: Article) => void;
-  updatePost: (slug: string, updated: Partial<Article>) => void;
-  deletePost: (slug: string) => void;
-  addCategory: (category: Category) => void;
+  loading: boolean;
+  addPost: (post: Article) => Promise<void>;
+  updatePost: (slug: string, updated: Partial<Article>) => Promise<void>;
+  deletePost: (slug: string) => Promise<void>;
+  addCategory: (category: Category) => Promise<void>;
   updateCategory: (slug: string, updated: Partial<Category>) => void;
-  deleteCategory: (slug: string) => void;
-  updateSettings: (updated: Partial<DashboardSettings>) => void;
+  deleteCategory: (slug: string) => Promise<void>;
+  updateSettings: (updated: Partial<DashboardSettings>) => Promise<void>;
 };
 
 const DashboardContext = createContext<DashboardContextValue | null>(null);
@@ -40,23 +42,104 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   const [posts, setPosts] = useState<Article[]>(seedArticles);
   const [categories, setCategories] = useState<Category[]>(seedCategories);
   const [settings, setSettings] = useState<DashboardSettings>(initialSettings);
+  const [loading, setLoading] = useState(true);
 
-  const addPost = (post: Article) => {
-    setPosts((current) => [post, ...current]);
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const [postsRes, catsRes, settingsRes] = await Promise.all([
+          fetch("/api/articles"),
+          fetch("/api/categories"),
+          fetch("/api/settings"),
+        ]);
+        if (!active) return;
+        if (postsRes.ok) {
+          const data = await postsRes.json();
+          if (Array.isArray(data.articles) && data.articles.length > 0) {
+            setPosts(data.articles);
+          }
+        }
+        if (catsRes.ok) {
+          const data = await catsRes.json();
+          if (Array.isArray(data.categories) && data.categories.length > 0) {
+            setCategories(data.categories);
+          }
+        }
+        if (settingsRes.ok) {
+          const data = await settingsRes.json();
+          if (data.settings) {
+            setSettings((prev) => ({ ...prev, ...data.settings }));
+          }
+        }
+      } catch (err) {
+        console.error("Failed to hydrate dashboard from API:", err);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    load();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const addPost = async (post: Article) => {
+    const res = await fetch("/api/articles", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(post),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      toast.error(err.error ?? "Failed to create post in database");
+      return;
+    }
+    const data = await res.json();
+    setPosts((current) => [data.article ?? post, ...current]);
   };
 
-  const updatePost = (slug: string, updated: Partial<Article>) => {
+  const updatePost = async (slug: string, updated: Partial<Article>) => {
+    const res = await fetch(`/api/articles/${encodeURIComponent(slug)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updated),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      toast.error(err.error ?? "Failed to update post in database");
+      return;
+    }
     setPosts((current) =>
       current.map((item) => (item.slug === slug ? { ...item, ...updated } : item)),
     );
   };
 
-  const deletePost = (slug: string) => {
+  const deletePost = async (slug: string) => {
+    const res = await fetch(`/api/articles/${encodeURIComponent(slug)}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      toast.error(err.error ?? "Failed to delete post from database");
+      return;
+    }
     setPosts((current) => current.filter((item) => item.slug !== slug));
   };
 
-  const addCategory = (category: Category) => {
-    setCategories((current) => [category, ...current]);
+  const addCategory = async (category: Category) => {
+    const res = await fetch("/api/categories", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(category),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      toast.error(err.error ?? "Failed to create category in database");
+      return;
+    }
+    const data = await res.json();
+    setCategories((current) => [data.category ?? category, ...current]);
   };
 
   const updateCategory = (slug: string, updated: Partial<Category>) => {
@@ -65,11 +148,29 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     );
   };
 
-  const deleteCategory = (slug: string) => {
+  const deleteCategory = async (slug: string) => {
+    const res = await fetch(`/api/categories/${encodeURIComponent(slug)}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      toast.error(err.error ?? "Failed to delete category from database");
+      return;
+    }
     setCategories((current) => current.filter((item) => item.slug !== slug));
   };
 
-  const updateSettings = (updated: Partial<DashboardSettings>) => {
+  const updateSettings = async (updated: Partial<DashboardSettings>) => {
+    const res = await fetch("/api/settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updated),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      toast.error(err.error ?? "Failed to save settings to database");
+      return;
+    }
     setSettings((current) => ({ ...current, ...updated }));
   };
 
@@ -79,6 +180,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
         posts,
         categories,
         settings,
+        loading,
         addPost,
         updatePost,
         deletePost,
@@ -96,7 +198,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 export function useDashboard() {
   const ctx = useContext(DashboardContext);
   if (!ctx) {
-    throw new Error("useDashboard debe usarse dentro de DashboardProvider");
+    throw new Error("useDashboard must be used within DashboardProvider");
   }
   return ctx;
 }

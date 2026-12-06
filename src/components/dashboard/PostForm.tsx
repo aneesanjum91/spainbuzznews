@@ -48,10 +48,10 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
     }
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!title.trim()) {
-      toast.error("El titular es obligatorio.");
+      toast.error("Title is required.");
       return;
     }
 
@@ -69,7 +69,7 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
       .map((text) => ({ type: "paragraph" as const, text }));
 
     if (isEditing && initialPost) {
-      updatePost(initialPost.slug, {
+      await updatePost(initialPost.slug, {
         title: title.trim(),
         slug: finalSlug,
         excerpt: excerpt.trim() || `${title.trim()}.`,
@@ -81,7 +81,7 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
         tags: tags.length ? tags : ["actualidad"],
         body: paragraphs.length ? paragraphs : initialPost.body,
       });
-      toast.success("Noticia actualizada correctamente (modo local).");
+      toast.success("Post updated in MongoDB.");
       router.push("/dashboard/posts");
       return;
     }
@@ -89,7 +89,7 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
     const newArticle: Article = {
       slug: finalSlug,
       title: title.trim(),
-      excerpt: excerpt.trim() || `${title.trim()}. Información actualizada de la redacción.`,
+      excerpt: excerpt.trim() || `${title.trim()}. Latest update from the newsroom.`,
       category: selectedCategory.slug,
       categoryName: selectedCategory.name,
       categoryColor: selectedCategory.color,
@@ -103,11 +103,11 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
       body:
         paragraphs.length > 0
           ? paragraphs
-          : [{ type: "paragraph", text: `${title.trim()} — desarrollo de la noticia.` }],
+          : [{ type: "paragraph", text: `${title.trim()} — full story.` }],
     };
 
-    addPost(newArticle);
-    toast.success("Noticia creada en el estado local.");
+    await addPost(newArticle);
+    toast.success("Post published to MongoDB.");
     router.push("/dashboard/posts");
   };
 
@@ -119,7 +119,7 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
           className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Volver a noticias</span>
+          <span>Back to posts</span>
         </Link>
 
         <button
@@ -127,7 +127,7 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
           className="inline-flex items-center gap-2 rounded-lg bg-[#009eed] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0086c9] transition-colors cursor-pointer"
         >
           <Save className="h-4 w-4" />
-          <span>{isEditing ? "Guardar cambios" : "Publicar noticia"}</span>
+          <span>{isEditing ? "Save changes" : "Publish post"}</span>
         </button>
       </div>
 
@@ -135,12 +135,12 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
         <div className="lg:col-span-2 space-y-5 rounded-xl border border-[#1f2024] bg-[#0b0b0d] p-5">
           <div>
             <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
-              Titular *
+              Title *
             </label>
             <input
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
-              placeholder="Escribe el titular de la noticia…"
+              placeholder="Enter post headline…"
               required
               className="w-full rounded-lg border border-[#1f2024] bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#009eed] focus:outline-none"
             />
@@ -153,33 +153,33 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
             <input
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              placeholder="titular-de-la-noticia"
+              placeholder="post-url-slug"
               className="w-full rounded-lg border border-[#1f2024] bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-[#009eed] focus:outline-none"
             />
           </div>
 
           <div>
             <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
-              Entradilla / Resumen
+              Excerpt / Summary
             </label>
             <textarea
               rows={3}
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
-              placeholder="Breve resumen periodístico para tarjetas y SEO…"
+              placeholder="Short summary for cards and SEO…"
               className="w-full rounded-lg border border-[#1f2024] bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#009eed] focus:outline-none"
             />
           </div>
 
           <div>
             <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
-              Cuerpo de la noticia (separa párrafos con doble salto de línea)
+              Article Body (separate paragraphs with a blank line)
             </label>
             <textarea
               rows={12}
               value={contentText}
               onChange={(e) => setContentText(e.target.value)}
-              placeholder="Redacta el contenido completo de la noticia…"
+              placeholder="Write the full article content…"
               className="w-full rounded-lg border border-[#1f2024] bg-zinc-950 px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder:text-zinc-500 focus:border-[#009eed] focus:outline-none"
             />
           </div>
@@ -187,10 +187,10 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
 
         <div className="space-y-5">
           <div className="rounded-xl border border-[#1f2024] bg-[#0b0b0d] p-5 space-y-4">
-            <h2 className="!m-0 !text-sm !font-semibold !text-white">Clasificación</h2>
+            <h2 className="!m-0 !text-sm !font-semibold !text-white">Classification</h2>
 
             <div>
-              <label className="block text-xs text-zinc-400 mb-1.5">Categoría</label>
+              <label className="block text-xs text-zinc-400 mb-1.5">Category</label>
               <select
                 value={categorySlug}
                 onChange={(e) => setCategorySlug(e.target.value)}
@@ -205,7 +205,7 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
             </div>
 
             <div>
-              <label className="block text-xs text-zinc-400 mb-1.5">Autor</label>
+              <label className="block text-xs text-zinc-400 mb-1.5">Author</label>
               <select
                 value={authorSlug}
                 onChange={(e) => setAuthorSlug(e.target.value)}
@@ -220,20 +220,20 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
             </div>
 
             <div>
-              <label className="block text-xs text-zinc-400 mb-1.5">Etiquetas (separadas por coma)</label>
+              <label className="block text-xs text-zinc-400 mb-1.5">Tags (comma separated)</label>
               <input
                 value={tagsText}
                 onChange={(e) => setTagsText(e.target.value)}
-                placeholder="actualidad, política"
+                placeholder="news, politics"
                 className="w-full rounded-lg border border-[#1f2024] bg-zinc-950 px-3 py-2 text-sm text-white focus:border-[#009eed] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="rounded-xl border border-[#1f2024] bg-[#0b0b0d] p-5 space-y-4">
-            <h2 className="!m-0 !text-sm !font-semibold !text-white">Imagen destacada</h2>
+            <h2 className="!m-0 !text-sm !font-semibold !text-white">Featured Image</h2>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1.5">Ruta o URL de imagen</label>
+              <label className="block text-xs text-zinc-400 mb-1.5">Image path or URL</label>
               <input
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
@@ -245,7 +245,7 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
               <div className="overflow-hidden rounded-lg border border-[#1f2024] bg-zinc-950 aspect-[16/10]">
                 <img
                   src={image}
-                  alt="Vista previa"
+                  alt="Preview"
                   className="h-full w-full object-cover"
                 />
               </div>

@@ -45,7 +45,7 @@ export default function DashboardPostsPage() {
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             className="inline-flex items-center gap-1 text-xs font-medium uppercase text-zinc-400 hover:text-white cursor-pointer"
           >
-            Titular
+            Title
             <ArrowUpDown className="h-3.5 w-3.5" />
           </button>
         ),
@@ -65,7 +65,7 @@ export default function DashboardPostsPage() {
       },
       {
         accessorKey: "categoryName",
-        header: "Categoría",
+        header: "Category",
         cell: ({ row }) => (
           <span
             style={{ backgroundColor: row.original.categoryColor }}
@@ -77,7 +77,7 @@ export default function DashboardPostsPage() {
       },
       {
         accessorKey: "date",
-        header: "Fecha",
+        header: "Date",
         cell: ({ row }) => (
           <span className="text-zinc-400 whitespace-nowrap text-xs">{row.original.date}</span>
         ),
@@ -90,30 +90,30 @@ export default function DashboardPostsPage() {
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             className="inline-flex items-center gap-1 text-xs font-medium uppercase text-zinc-400 hover:text-white cursor-pointer"
           >
-            Vistas
+            Views
             <ArrowUpDown className="h-3.5 w-3.5" />
           </button>
         ),
         cell: ({ row }) => (
-          <span className="text-zinc-300">{row.original.views.toLocaleString("es-ES")}</span>
+          <span className="text-zinc-300">{row.original.views.toLocaleString("en-US")}</span>
         ),
       },
       {
         id: "actions",
-        header: () => <span className="sr-only">Acciones</span>,
+        header: () => <span className="sr-only">Actions</span>,
         cell: ({ row }) => (
           <div className="flex items-center justify-end gap-1.5">
             <Link
               href={`/dashboard/posts/${row.original.slug}`}
               className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white"
-              title="Editar noticia"
+              title="Edit post"
             >
               <Pencil className="h-4 w-4" />
             </Link>
             <Link
               href={`/${row.original.slug}`}
               className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-[#009eed]"
-              title="Ver en portal"
+              title="View on site"
             >
               <ExternalLink className="h-4 w-4" />
             </Link>
@@ -121,10 +121,10 @@ export default function DashboardPostsPage() {
               type="button"
               onClick={() => {
                 deletePost(row.original.slug);
-                toast.success("Noticia eliminada del estado local.");
+                toast.success("Post deleted from local state.");
               }}
               className="rounded p-1.5 text-zinc-400 hover:bg-red-950/60 hover:text-red-400 cursor-pointer"
-              title="Eliminar"
+              title="Delete"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -160,7 +160,7 @@ export default function DashboardPostsPage() {
                 setSearch(e.target.value);
                 table.setPageIndex(0);
               }}
-              placeholder="Buscar por titular o slug…"
+              placeholder="Search by title or slug…"
               className="w-full rounded-lg border border-[#1f2024] bg-[#0b0b0d] pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-[#009eed] focus:outline-none"
             />
           </div>
@@ -173,7 +173,7 @@ export default function DashboardPostsPage() {
             }}
             className="rounded-lg border border-[#1f2024] bg-[#0b0b0d] px-3 py-2 text-sm text-white focus:border-[#009eed] focus:outline-none"
           >
-            <option value="all">Todas las categorías</option>
+            <option value="all">All categories</option>
             {categories.map((cat) => (
               <option key={cat.slug} value={cat.slug}>
                 {cat.name}
@@ -187,7 +187,7 @@ export default function DashboardPostsPage() {
           className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#009eed] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0086c9] transition-colors"
         >
           <Plus className="h-4 w-4" />
-          <span>Crear noticia</span>
+          <span>Create post</span>
         </Link>
       </div>
 
@@ -211,7 +211,7 @@ export default function DashboardPostsPage() {
               {table.getRowModel().rows.length === 0 ? (
                 <tr>
                   <td colSpan={columns.length} className="px-4 py-10 text-center text-zinc-400">
-                    No se encontraron noticias con esos filtros.
+                    No posts found matching these filters.
                   </td>
                 </tr>
               ) : (
@@ -231,7 +231,7 @@ export default function DashboardPostsPage() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#1f2024] px-4 py-3 text-xs text-zinc-400">
           <span>
-            Mostrando {table.getRowModel().rows.length} de {filteredPosts.length} noticias
+            Showing {table.getRowModel().rows.length} of {filteredPosts.length} posts
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -240,10 +240,10 @@ export default function DashboardPostsPage() {
               disabled={!table.getCanPreviousPage()}
               className="rounded border border-[#1f2024] bg-zinc-900 px-3 py-1.5 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             >
-              Anterior
+              Previous
             </button>
             <span>
-              Página {table.getState().pagination.pageIndex + 1} de {Math.max(1, table.getPageCount())}
+              Page {table.getState().pagination.pageIndex + 1} of {Math.max(1, table.getPageCount())}
             </span>
             <button
               type="button"
@@ -251,7 +251,7 @@ export default function DashboardPostsPage() {
               disabled={!table.getCanNextPage()}
               className="rounded border border-[#1f2024] bg-zinc-900 px-3 py-1.5 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
             >
-              Siguiente
+              Next
             </button>
           </div>
         </div>

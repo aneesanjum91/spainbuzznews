@@ -51,11 +51,11 @@ export default function DashboardOverviewPage() {
   const trendChartData = useMemo(
     () => [
       { mes: "Jul", vistas: 18400, noticias: 12 },
-      { mes: "Ago", vistas: 24200, noticias: 15 },
+      { mes: "Aug", vistas: 24200, noticias: 15 },
       { mes: "Sep", vistas: 31500, noticias: 19 },
       { mes: "Oct", vistas: 28900, noticias: 17 },
       { mes: "Nov", vistas: 36400, noticias: 22 },
-      { mes: "Dic", vistas: stats.totalViews > 0 ? Math.round(stats.totalViews / 6) : 39000, noticias: posts.length },
+      { mes: "Dec", vistas: stats.totalViews > 0 ? Math.round(stats.totalViews / 6) : 39000, noticias: posts.length },
     ],
     [stats.totalViews, posts.length],
   );
@@ -64,28 +64,28 @@ export default function DashboardOverviewPage() {
 
   const cards = [
     {
-      label: "Total de noticias",
-      value: stats.totalPosts.toLocaleString("es-ES"),
+      label: "Total Posts",
+      value: stats.totalPosts.toLocaleString("en-US"),
       icon: Newspaper,
-      hint: "Publicadas en el catálogo",
+      hint: "Published in catalog",
     },
     {
-      label: "Vistas totales",
-      value: stats.totalViews.toLocaleString("es-ES"),
+      label: "Total Views",
+      value: stats.totalViews.toLocaleString("en-US"),
       icon: Eye,
-      hint: "Lecturas acumuladas",
+      hint: "Accumulated reads",
     },
     {
-      label: "Categorías activas",
-      value: stats.totalCategories.toLocaleString("es-ES"),
+      label: "Active Categories",
+      value: stats.totalCategories.toLocaleString("en-US"),
       icon: FolderKanban,
-      hint: "Secciones del portal",
+      hint: "Portal sections",
     },
     {
-      label: "Comentarios",
-      value: stats.totalComments.toLocaleString("es-ES"),
+      label: "Comments",
+      value: stats.totalComments.toLocaleString("en-US"),
       icon: MessageSquare,
-      hint: "Interacciones registradas",
+      hint: "Recorded interactions",
     },
   ];
 
@@ -118,10 +118,10 @@ export default function DashboardOverviewPage() {
         <section className="rounded-xl border border-[#1f2024] bg-[#0b0b0d] p-5">
           <div className="mb-4">
             <h2 className="!m-0 !text-base !font-semibold !text-white">
-              Vistas por categoría
+              Views by Category
             </h2>
             <p className="text-xs text-zinc-400 mt-1">
-              Rendimiento de lectura según las secciones principales
+              Reading performance across main sections
             </p>
           </div>
           <div className="h-72 w-full">
@@ -138,7 +138,7 @@ export default function DashboardOverviewPage() {
                     color: "#ffffff",
                   }}
                 />
-                <Bar dataKey="vistas" name="Vistas" fill="#009eed" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="vistas" name="Views" fill="#009eed" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -147,10 +147,10 @@ export default function DashboardOverviewPage() {
         <section className="rounded-xl border border-[#1f2024] bg-[#0b0b0d] p-5">
           <div className="mb-4">
             <h2 className="!m-0 !text-base !font-semibold !text-white">
-              Evolución de audiencia
+              Audience Growth
             </h2>
             <p className="text-xs text-zinc-400 mt-1">
-              Tendencia mensual estimada de lecturas en el portal
+              Estimated monthly reading trend across the portal
             </p>
           </div>
           <div className="h-72 w-full">
@@ -176,7 +176,7 @@ export default function DashboardOverviewPage() {
                 <Area
                   type="monotone"
                   dataKey="vistas"
-                  name="Vistas"
+                  name="Views"
                   stroke="#009eed"
                   strokeWidth={2}
                   fillOpacity={1}
@@ -191,14 +191,14 @@ export default function DashboardOverviewPage() {
       <section className="rounded-xl border border-[#1f2024] bg-[#0b0b0d] overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#1f2024]">
           <div>
-            <h2 className="!m-0 !text-base !font-semibold !text-white">Noticias recientes</h2>
-            <p className="text-xs text-zinc-400 mt-0.5">Últimas publicaciones registradas en el sistema</p>
+            <h2 className="!m-0 !text-base !font-semibold !text-white">Recent Posts</h2>
+            <p className="text-xs text-zinc-400 mt-0.5">Latest articles registered in the system</p>
           </div>
           <Link
             href="/dashboard/posts"
             className="text-xs font-semibold text-[#009eed] hover:underline"
           >
-            Ver todas →
+            View all →
           </Link>
         </div>
 
@@ -206,11 +206,11 @@ export default function DashboardOverviewPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-zinc-900/70 text-xs uppercase text-zinc-400">
               <tr>
-                <th className="px-5 py-3 font-medium">Titular</th>
-                <th className="px-5 py-3 font-medium">Categoría</th>
-                <th className="px-5 py-3 font-medium">Fecha</th>
-                <th className="px-5 py-3 font-medium">Vistas</th>
-                <th className="px-5 py-3 font-medium text-right">Acciones</th>
+                <th className="px-5 py-3 font-medium">Title</th>
+                <th className="px-5 py-3 font-medium">Category</th>
+                <th className="px-5 py-3 font-medium">Date</th>
+                <th className="px-5 py-3 font-medium">Views</th>
+                <th className="px-5 py-3 font-medium text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#1f2024]">
@@ -228,20 +228,20 @@ export default function DashboardOverviewPage() {
                     </span>
                   </td>
                   <td className="px-5 py-3.5 text-zinc-400 whitespace-nowrap">{post.date}</td>
-                  <td className="px-5 py-3.5 text-zinc-300">{post.views.toLocaleString("es-ES")}</td>
+                  <td className="px-5 py-3.5 text-zinc-300">{post.views.toLocaleString("en-US")}</td>
                   <td className="px-5 py-3.5 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-2">
                       <Link
                         href={`/dashboard/posts/${post.slug}`}
                         className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white"
-                        title="Editar"
+                        title="Edit"
                       >
                         <Pencil className="h-4 w-4" />
                       </Link>
                       <Link
                         href={`/${post.slug}`}
                         className="rounded p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-[#009eed]"
-                        title="Ver en portal"
+                        title="View on site"
                       >
                         <ExternalLink className="h-4 w-4" />
                       </Link>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getArticlesByTag } from "@/data/articles";
+import { getArticlesForTag } from "@/lib/queries";
 import { PostCard } from "@/components/shared/PostCard";
 
 export const instant = false;
@@ -26,7 +26,7 @@ export default async function TagPage({ params }: { params: Promise<{ slug: stri
   const label = tagLabels[slug];
   if (!label) notFound();
   const tag = slug === "book" ? "libro" : slug;
-  const items = getArticlesByTag(tag);
+  const items = await getArticlesForTag(tag);
 
   return (
     <>

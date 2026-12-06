@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { articles, imageAspectRatio, type Article } from "@/data/articles";
+import { articles as seedArticles, imageAspectRatio, type Article } from "@/data/articles";
+import type { Category } from "@/data/categories";
 import { homeImageBaseSlugs } from "@/data/homeImageMap";
 import { HeroGrid } from "@/components/home/HeroGrid";
 import { HomeNewsletterSection } from "@/components/home/HomeNewsletterSection";
@@ -62,6 +63,8 @@ const badges: Record<BadgeName, { label: string; color: string }> = {
   "Guerra política": { label: "Guerra política", color: "#0fc6ae" },
   Mundo: { label: "Mundo", color: "#0aa821" },
 };
+
+const articles = seedArticles;
 
 const p = (path: string, badge?: BadgeName): Article => {
   const base = basePath(path);
@@ -420,9 +423,46 @@ function OverlayGrid({
   );
 }
 
-export function HomePage() {
+export function HomePage({
+  initialArticles,
+  initialCategories,
+}: {
+  initialArticles?: Article[];
+  initialCategories?: Category[];
+}) {
   const [showAllLatest, setShowAllLatest] = useState(false);
-  const visibleLatestPosts = showAllLatest ? whatsNewPosts : whatsNewPosts.slice(0, 4);
+
+  const liveLatestPosts = useMemo(() => {
+    if (!initialArticles?.length) return whatsNewPosts;
+    const seedSlugs = new Set(seedArticles.map((a) => a.slug));
+    const newlyCreated = initialArticles.filter((a) => !seedSlugs.has(a.slug));
+    const bySlug = new Map(initialArticles.map((a) => [a.slug, a]));
+    const updatedBase = whatsNewPosts.map((item) => {
+      const live = bySlug.get(item.slug);
+      return live ? { ...item, title: live.title, date: live.date, author: live.author } : item;
+    });
+    return [...newlyCreated, ...updatedBase];
+  }, [initialArticles]);
+
+  const liveCategories = useMemo(() => {
+    if (!initialCategories?.length && !initialArticles?.length) return homeCategories;
+    const cats = initialCategories ?? homeCategories.map((c) => ({ ...c, description: "" }));
+    const counts = new Map<string, number>();
+    for (const art of initialArticles ?? seedArticles) {
+      counts.set(art.category, (counts.get(art.category) ?? 0) + 1);
+    }
+    return homeCategories.map((hc) => {
+      const dbCat = cats.find((c) => c.slug === hc.slug);
+      return {
+        ...hc,
+        name: dbCat?.name ?? hc.name,
+        color: dbCat?.color ?? hc.color,
+        count: counts.get(hc.slug) ?? hc.count,
+      };
+    });
+  }, [initialArticles, initialCategories]);
+
+  const visibleLatestPosts = showAllLatest ? liveLatestPosts : liveLatestPosts.slice(0, 4);
 
   return (
     <main className="home-reference-page">
@@ -561,7 +601,7 @@ export function HomePage() {
                 ))}
               </div>
 
-              {!showAllLatest && whatsNewPosts.length > 4 && (
+              {!showAllLatest && liveLatestPosts.length > 4 && (
                 <div className="text-center">
                   <button
                     type="button"
@@ -575,7 +615,7 @@ export function HomePage() {
               )}
             </div>
             <div className="w-full pl-[27px] pr-[15px] pt-[35px] min-[992px]:w-1/3 max-[991px]:pl-[15px]">
-              <CategoriesWidget items={homeCategories} variant="home" />
+              <CategoriesWidget items={liveCategories} variant="home" />
             </div>
           </div>
         </div>

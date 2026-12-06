@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
 import {
   Database,
   ExternalLink,
@@ -9,18 +10,19 @@ import {
   FolderKanban,
   Image as ImageIcon,
   LayoutDashboard,
+  LogOut,
   Newspaper,
   Settings,
   X,
 } from "lucide-react";
 
 const navItems = [
-  { label: "Resumen", href: "/dashboard", icon: LayoutDashboard, exact: true },
-  { label: "Noticias", href: "/dashboard/posts", icon: Newspaper, exact: true },
-  { label: "Nueva noticia", href: "/dashboard/posts/new", icon: FilePlus2, exact: true },
-  { label: "Categorías", href: "/dashboard/categories", icon: FolderKanban, exact: true },
-  { label: "Medios", href: "/dashboard/media", icon: ImageIcon, exact: true },
-  { label: "Configuración", href: "/dashboard/settings", icon: Settings, exact: true },
+  { label: "Overview", href: "/dashboard", icon: LayoutDashboard, exact: true },
+  { label: "Posts", href: "/dashboard/posts", icon: Newspaper, exact: true },
+  { label: "New Post", href: "/dashboard/posts/new", icon: FilePlus2, exact: true },
+  { label: "Categories", href: "/dashboard/categories", icon: FolderKanban, exact: true },
+  { label: "Media", href: "/dashboard/media", icon: ImageIcon, exact: true },
+  { label: "Settings", href: "/dashboard/settings", icon: Settings, exact: true },
 ];
 
 export function DashboardSidebar({
@@ -31,6 +33,7 @@ export function DashboardSidebar({
   onClose: () => void;
 }) {
   const pathname = usePathname();
+  const { data: session } = useSession();
 
   const isActive = (href: string, exact?: boolean) => {
     if (exact) return pathname === href;
@@ -46,20 +49,20 @@ export function DashboardSidebar({
           </span>
           <div className="leading-tight">
             <span className="block text-sm font-bold tracking-wide text-white">Darpan CMS</span>
-            <span className="block text-[11px] text-zinc-400">Panel editorial</span>
+            <span className="block text-[11px] text-zinc-400">Editorial Panel</span>
           </div>
         </Link>
         <button
           type="button"
           onClick={onClose}
           className="lg:hidden rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white"
-          aria-label="Cerrar menú"
+          aria-label="Close menu"
         >
           <X className="h-5 w-5" />
         </button>
       </div>
 
-      <nav className="flex-1 space-y-1 px-3 py-4 overflow-y-auto" aria-label="Menú del panel">
+      <nav className="flex-1 space-y-1 px-3 py-4 overflow-y-auto" aria-label="Dashboard menu">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href, item.exact);
@@ -83,12 +86,12 @@ export function DashboardSidebar({
 
       <div className="border-t border-[#1f2024] p-4 space-y-3">
         <div className="rounded-lg bg-zinc-900/90 border border-[#1f2024] p-3">
-          <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
+          <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
             <Database className="h-3.5 w-3.5 shrink-0" />
-            <span>Modo local (sin BD)</span>
+            <span>MongoDB Connected</span>
           </div>
-          <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-            Usando datos iniciales de <code className="text-zinc-200">src/data</code>. Listo para conectar MongoDB.
+          <p className="mt-1 text-[11px] leading-relaxed text-zinc-400 truncate">
+            {session?.user?.email ? `Signed in as ${session.user.email}` : "Database active (darpan_news_dev)"}
           </p>
         </div>
 
@@ -96,9 +99,18 @@ export function DashboardSidebar({
           href="/"
           className="flex items-center justify-between rounded-lg border border-[#1f2024] bg-zinc-900/60 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-[#009eed] hover:text-white transition-colors"
         >
-          <span>Ver portal público</span>
+          <span>View Public Site</span>
           <ExternalLink className="h-3.5 w-3.5" />
         </Link>
+
+        <button
+          type="button"
+          onClick={() => signOut({ callbackUrl: "/auth/signin" })}
+          className="w-full flex items-center justify-between rounded-lg border border-[#1f2024] bg-zinc-900/60 px-3 py-2 text-xs font-medium text-zinc-300 hover:border-red-500/50 hover:text-red-400 transition-colors cursor-pointer"
+        >
+          <span>Sign Out</span>
+          <LogOut className="h-3.5 w-3.5" />
+        </button>
       </div>
     </div>
   );

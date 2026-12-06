@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { authors, getAuthor } from "@/data/authors";
-import { getArticlesByAuthor, getPopularArticles } from "@/data/articles";
+import { getArticlesForAuthor, getPopularArticlesFromDB } from "@/lib/queries";
 import { PostCard } from "@/components/shared/PostCard";
 import { PopularWidget, CategoriesWidget } from "@/components/home/SidebarWidgets";
 
@@ -21,7 +21,10 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const author = authors.find((item) => item.slug === slug);
   if (!author) notFound();
-  const items = getArticlesByAuthor(slug);
+  const [items, popular] = await Promise.all([
+    getArticlesForAuthor(slug),
+    getPopularArticlesFromDB(6),
+  ]);
 
   return (
     <>
@@ -46,7 +49,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
             ))}
           </div>
           <aside>
-            <PopularWidget articles={getPopularArticles(6)} />
+            <PopularWidget articles={popular} />
             <CategoriesWidget />
           </aside>
         </div>

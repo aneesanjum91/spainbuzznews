@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
-import { articles, searchArticles } from "@/data/articles";
+import { useEffect, useState } from "react";
+import { articles as seedArticles, searchArticles, type Article } from "@/data/articles";
 import { PostCard } from "./PostCard";
 
 export function SearchClient() {
@@ -11,7 +11,39 @@ export function SearchClient() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") ?? "";
   const [query, setQuery] = useState(initialQuery);
-  const results = useMemo(() => (query.trim() ? searchArticles(query) : articles.slice(0, 12)), [query]);
+  const [results, setResults] = useState<Article[]>(() =>
+    initialQuery.trim() ? searchArticles(initialQuery) : seedArticles.slice(0, 12),
+  );
+
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+
+    async function runSearch() {
+      const trimmed = query.trim();
+      try {
+        const url = trimmed
+          ? `/api/articles?q=${encodeURIComponent(trimmed)}`
+          : "/api/articles";
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok || !active) return;
+        const data = await res.json();
+        if (Array.isArray(data.articles) && active) {
+          setResults(trimmed ? data.articles : data.articles.slice(0, 12));
+        }
+      } catch {
+        if (active) {
+          setResults(trimmed ? searchArticles(trimmed) : seedArticles.slice(0, 12));
+        }
+      }
+    }
+
+    runSearch();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [query]);
 
   return (
     <section className="site-container section-space">
