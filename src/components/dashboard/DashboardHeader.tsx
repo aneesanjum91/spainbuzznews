@@ -9,6 +9,7 @@ const pageTitles: Record<string, string> = {
   "/dashboard/posts": "Posts Management",
   "/dashboard/posts/new": "New Post",
   "/dashboard/categories": "Categories",
+  "/dashboard/ads": "Ads Manager",
   "/dashboard/media": "Media Library",
   "/dashboard/settings": "Portal Settings",
 };

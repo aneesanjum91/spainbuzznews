@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
+import { LiveAdSlot } from "@/components/shared/LiveAdSlot";
 import { articles, imageAspectRatio, type Article } from "@/data/articles";
 import { categories as dataCategories } from "@/data/categories";
 
@@ -193,52 +194,15 @@ export function SocialLinks() {
 }
 
 export function SmallAd() {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <div className="w-full">
-      <Link
-        href="/blog"
-        aria-label="Publicidad"
-        className="block w-full text-center"
-      >
-        {!imgError ? (
-          <img
-            src="/assets/uploads/2019/09/small-ads.png"
-            alt="Oferta especial de plantilla de noticias y revista"
-            onError={() => setImgError(true)}
-            className="w-full h-auto block"
-          />
-        ) : (
-          <div
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 75% 50%, rgba(255, 65, 45, 0.35), rgba(32, 4, 4, 0.96) 72%)",
-            }}
-            className="w-full h-[200px] sm:h-[215px] bg-[#1a0505] px-5 py-6 flex items-center justify-between gap-4"
-          >
-            <div className="min-w-0">
-              <div
-                style={{ fontFamily: '"Work Sans", "Work Sans Local", Arial, sans-serif' }}
-                className="text-[22px] font-extrabold tracking-tight uppercase !text-[#FFFFFF] leading-none"
-              >
-                50% DE DESCUENTO
-              </div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider !text-[#f3f4f6] mt-2 mb-0 leading-snug">
-                PLANTILLA WORDPRESS DE NOTICIAS Y REVISTA
-              </p>
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-[13px] font-bold !text-[#FFFFFF]">$</span>
-                <span className="text-[30px] font-extrabold !text-[#FFFFFF] leading-none">29</span>
-                <span className="text-[11px] !text-[#e5e7eb]">solamente</span>
-              </div>
-            </div>
-            <span className="shrink-0 bg-white !text-[#111111] text-[11px] font-bold uppercase tracking-wider px-4 py-2 rounded-xs">
-              COMPRAR
-            </span>
-          </div>
-        )}
-      </Link>
+      <LiveAdSlot
+        pageType="homepage"
+        position="sidebar-sticky"
+        fallbackSrc="/assets/uploads/2019/09/small-ads.png"
+        fallbackAlt="Oferta especial de plantilla de noticias y revista"
+        imgClassName="w-full h-auto block"
+      />
     </div>
   );
 }

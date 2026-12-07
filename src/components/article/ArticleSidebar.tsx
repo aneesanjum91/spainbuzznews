@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getLatestArticles, getPopularArticles } from "@/data/articles";
+import { LiveAdSlot } from "@/components/shared/LiveAdSlot";
 
 const flickrImages = [
   "/assets/uploads/2019/09/28-600x400.jpg",
@@ -12,19 +13,33 @@ const flickrImages = [
   "/assets/uploads/2018/12/20-720x570.jpg",
 ];
 
-export function ArticleSidebar() {
+export function ArticleSidebar({
+  pageType = "article",
+}: {
+  pageType?: "article" | "category";
+}) {
   const popular = getPopularArticles(4);
   const recent = getLatestArticles(5);
 
   return (
     <div className="article-sidebar-inner">
-      <Link href="/blog" className="article-sidebar-ad" aria-label="Publicidad">
-        <img
-          src="/assets/uploads/2019/09/small-ads.png"
-          alt="Publicidad"
-          loading="lazy"
+      <div className="article-sidebar-ad">
+        {pageType === "article" && (
+          <LiveAdSlot
+            pageType="article"
+            position="atf-rectangle"
+            fallbackAlt="Publicidad"
+            imgClassName="w-full h-auto block"
+          />
+        )}
+        <LiveAdSlot
+          pageType={pageType}
+          position="sidebar-sticky"
+          fallbackSrc="/assets/uploads/2019/09/small-ads.png"
+          fallbackAlt="Publicidad"
+          imgClassName="w-full h-auto block"
         />
-      </Link>
+      </div>
 
       <section className="article-sidebar-section" aria-labelledby="article-popular-title">
         <h2 id="article-popular-title" className="article-sidebar-title">

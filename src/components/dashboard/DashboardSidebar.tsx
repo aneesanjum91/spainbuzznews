@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   Newspaper,
   Settings,
   X,
@@ -21,6 +22,7 @@ const navItems = [
   { label: "Posts", href: "/dashboard/posts", icon: Newspaper, exact: true },
   { label: "New Post", href: "/dashboard/posts/new", icon: FilePlus2, exact: true },
   { label: "Categories", href: "/dashboard/categories", icon: FolderKanban, exact: true },
+  { label: "Ads Manager", href: "/dashboard/ads", icon: Megaphone, exact: true },
   { label: "Media", href: "/dashboard/media", icon: ImageIcon, exact: true },
   { label: "Settings", href: "/dashboard/settings", icon: Settings, exact: true },
 ];

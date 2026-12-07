@@ -14,6 +14,7 @@ import { BusinessSection } from "@/components/home/BusinessSection";
 import { PoliticsSection } from "@/components/home/PoliticsSection";
 import { WorldSection } from "@/components/home/WorldSection";
 import { VideoSection } from "@/components/home/VideoSection";
+import { LiveAdSlot } from "@/components/shared/LiveAdSlot";
 import {
   CategoriesWidget,
   MostViewsWidget,
@@ -344,11 +345,23 @@ const homeCategories = [
   { slug: "trending", name: "Tendencias", color: "#fc1515", count: 12 },
 ];
 
-function AdRow({ className }: { className: string }) {
+function AdRow({
+  className,
+  position,
+}: {
+  className: string;
+  position: string;
+}) {
   return (
     <section className={className}>
       <div className="container">
-        <img className="ref-ad-image" src="/assets/uploads/2019/09/large-ads.png" alt="Publicidad" />
+        <LiveAdSlot
+          pageType="homepage"
+          position={position}
+          fallbackSrc="/assets/uploads/2019/09/large-ads.png"
+          fallbackAlt="Publicidad"
+          imgClassName="ref-ad-image"
+        />
       </div>
     </section>
   );
@@ -486,6 +499,12 @@ export function HomePage({
         </div>
       </section>
 
+      <LiveAdSlot
+        pageType="homepage"
+        position="in-feed-1"
+        className="mx-auto max-w-[360px] py-4"
+      />
+
       <section className="home-alter mfullcol responsive-col sm-mt0 vc_custom_1568976441812 fashion-section">
         <div className="container">
           <div className="row">
@@ -499,9 +518,18 @@ export function HomePage({
         </div>
       </section>
 
-      <AdRow className="home-alter vc_custom_1568869510625 ad-section ad-section-top" />
+      <AdRow
+        className="home-alter vc_custom_1568869510625 ad-section ad-section-top"
+        position="between-sections-banner"
+      />
 
       <VideoSection posts={videoPosts} />
+
+      <LiveAdSlot
+        pageType="homepage"
+        position="in-feed-2"
+        className="mx-auto max-w-[360px] py-4"
+      />
 
       <section className="home-alter ipad-fullwidth vc_custom_1568877659233 categories-section">
         <div className="mx-auto w-full max-w-[1240px]">
@@ -518,8 +546,6 @@ export function HomePage({
           </div>
         </div>
       </section>
-
-      <AdRow className="home-alter vc_custom_1568976979210 ad-section ad-section-bottom" />
 
       <section className="home-alter ipad-fullwidth vc_custom_1568977057153 world-section">
         <div className="mx-auto w-full max-w-[1240px]">
