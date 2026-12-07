@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, ShieldCheck } from "lucide-react";
 
 function SignupForm() {
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -17,13 +16,8 @@ function SignupForm() {
     event.preventDefault();
     setError("");
 
-    if (name.trim().length < 2) {
-      setError("Ingresa tu nombre completo.");
-      return;
-    }
-
     if (password.length < 8) {
-      setError("La contraseña debe tener al menos 8 caracteres.");
+      setError("Your password must be at least 8 characters long.");
       return;
     }
 
@@ -33,14 +27,20 @@ function SignupForm() {
       const response = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), password }),
+        body: JSON.stringify({
+          name: email.trim().split("@")[0] || email.trim(),
+          email: email.trim(),
+          password,
+        }),
       });
-      const body = (await response.json().catch(() => null)) as
-        | { error?: string }
-        | null;
-
       if (!response.ok) {
-        setError(body?.error ?? "No se pudo crear la cuenta.");
+        setError(
+          response.status === 409
+            ? "An account with this email address already exists."
+            : response.status === 400
+              ? "Please check your name, email address, and password."
+              : "Unable to create your account right now. Please try again.",
+        );
         setLoading(false);
         return;
       }
@@ -53,14 +53,14 @@ function SignupForm() {
       });
 
       if (result?.error) {
-        setError("La cuenta fue creada, pero no pudo iniciar sesión automáticamente.");
+        setError("Your account was created, but automatic sign-in failed.");
         setLoading(false);
         return;
       }
 
       window.location.href = result?.url ?? "/dashboard";
     } catch {
-      setError("No se pudo conectar con el servidor.");
+      setError("Unable to connect to the server.");
       setLoading(false);
     }
   };
@@ -68,8 +68,8 @@ function SignupForm() {
   return (
     <div className="w-full max-w-md">
       <div className="mb-8">
-        <h1 className="!m-0 !text-4xl !font-black !tracking-tight !text-white">Crear cuenta</h1>
-        <p className="mt-3 text-sm text-zinc-400">Accede a Darpan y empieza a gestionar tus artículos.</p>
+        <h1 className="!m-0 !text-4xl !font-black !tracking-tight !text-white">Create your account</h1>
+        <p className="mt-3 text-sm text-zinc-400">Join Darpan and start managing your articles.</p>
       </div>
 
       {error ? (
@@ -80,31 +80,15 @@ function SignupForm() {
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="name" className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
-            Nombre completo
-          </label>
-          <input
-            id="name"
-            type="text"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="Tu nombre"
-            required
-            autoComplete="name"
-            className="h-12 w-full rounded-lg border border-[#24272b] bg-[#111214] px-4 text-sm text-white outline-none placeholder:text-zinc-600 transition focus:border-[#009eed] focus:ring-2 focus:ring-[#009eed]/20"
-          />
-        </div>
-
-        <div>
           <label htmlFor="email" className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
-            Correo electrónico
+            Email address
           </label>
           <input
             id="email"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="nombre@darpan.com"
+            placeholder="name@darpan.com"
             required
             autoComplete="email"
             className="h-12 w-full rounded-lg border border-[#24272b] bg-[#111214] px-4 text-sm text-white outline-none placeholder:text-zinc-600 transition focus:border-[#009eed] focus:ring-2 focus:ring-[#009eed]/20"
@@ -114,9 +98,9 @@ function SignupForm() {
         <div>
           <div className="mb-2 flex items-center justify-between">
             <label htmlFor="password" className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
-              Contraseña
+              Password
             </label>
-            <span className="text-[11px] text-zinc-500">Mínimo 8 caracteres</span>
+            <span className="text-[11px] text-zinc-500">At least 8 characters</span>
           </div>
           <div className="relative">
             <input
@@ -132,7 +116,7 @@ function SignupForm() {
             />
             <button
               type="button"
-              aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+              aria-label={showPassword ? "Hide password" : "Show password"}
               onClick={() => setShowPassword((current) => !current)}
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-zinc-500 transition hover:text-white"
             >
@@ -150,22 +134,22 @@ function SignupForm() {
             <Loader2 className="h-5 w-5 animate-spin" />
           ) : (
             <>
-              Crear cuenta <ArrowRight className="h-4 w-4" />
+              Create account <ArrowRight className="h-4 w-4" />
             </>
           )}
         </button>
       </form>
 
       <p className="mt-6 text-center text-sm text-zinc-500">
-        ¿Ya tienes una cuenta?{" "}
+        Already have an account?{" "}
         <Link href="/auth/signin" className="font-bold text-[#009eed] transition hover:text-white">
-          Iniciar sesión
+          Sign in
         </Link>
       </p>
 
       <div className="mt-8 flex items-center justify-center gap-2 border-t border-[#1f2024] pt-5 text-xs text-zinc-500">
         <ShieldCheck className="h-4 w-4 text-[#009eed]" />
-        <span>Credenciales protegidas y cifradas</span>
+        <span>Your credentials are protected and encrypted</span>
       </div>
     </div>
   );
@@ -191,11 +175,11 @@ export default function SignupPage() {
             <LockKeyhole className="h-6 w-6 text-[#009eed]" />
           </div>
           <h2 className="!m-0 max-w-xl !text-5xl !font-black !leading-[1.08] !tracking-tight !text-white">
-            La actualidad,<br />
-            <span className="text-[#009eed]">desde tu redacción.</span>
+            Stay informed,<br />
+            <span className="text-[#009eed]">from your newsroom.</span>
           </h2>
           <p className="mt-6 max-w-lg text-base leading-7 text-zinc-400">
-            Únete a Darpan para crear, revisar y publicar las noticias que importan a nuestra comunidad.
+            Join Darpan to create, review, and publish the stories that matter to our community.
           </p>
         </div>
       </section>
@@ -209,7 +193,7 @@ export default function SignupPage() {
               className="h-8 w-auto"
             />
           </Link>
-          <Suspense fallback={<div className="text-sm text-zinc-500">Cargando formulario...</div>}>
+          <Suspense fallback={<div className="text-sm text-zinc-500">Loading signup form...</div>}>
             <SignupForm />
           </Suspense>
         </div>
