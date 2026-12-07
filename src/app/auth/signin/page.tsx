@@ -98,7 +98,9 @@ function SignInForm() {
           <Link href="/" className="hover:text-white">
             ← Back to public portal
           </Link>
-          <span>Seeded admin: admin@darpan.local</span>
+          <Link href="/auth/signup" className="font-semibold text-[#009eed] hover:text-white">
+            Crear cuenta
+          </Link>
         </div>
       </div>
     </div>
