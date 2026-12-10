@@ -106,7 +106,8 @@ export function PostForm({ initialPost }: { initialPost?: Article }) {
           : [{ type: "paragraph", text: `${title.trim()} — full story.` }],
     };
 
-    await addPost(newArticle);
+    const saved = await addPost(newArticle);
+    if (!saved) return;
     toast.success("Post published to MongoDB.");
     router.push("/dashboard/posts");
   };

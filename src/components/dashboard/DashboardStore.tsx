@@ -18,10 +18,10 @@ type DashboardContextValue = {
   categories: Category[];
   settings: DashboardSettings;
   loading: boolean;
-  addPost: (post: Article) => Promise<void>;
+  addPost: (post: Article) => Promise<boolean>;
   updatePost: (slug: string, updated: Partial<Article>) => Promise<void>;
   deletePost: (slug: string) => Promise<void>;
-  addCategory: (category: Category) => Promise<void>;
+  addCategory: (category: Category) => Promise<boolean>;
   updateCategory: (slug: string, updated: Partial<Category>) => void;
   deleteCategory: (slug: string) => Promise<void>;
   updateSettings: (updated: Partial<DashboardSettings>) => Promise<void>;
@@ -84,19 +84,27 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const addPost = async (post: Article) => {
-    const res = await fetch("/api/articles", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(post),
-    });
+  const addPost = async (post: Article): Promise<boolean> => {
+    let res: Response;
+    try {
+      res = await fetch("/api/articles", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(post),
+      });
+    } catch (error) {
+      console.error("Failed to create post in database:", error);
+      toast.error("Failed to create post in database");
+      return false;
+    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       toast.error(err.error ?? "Failed to create post in database");
-      return;
+      return false;
     }
     const data = await res.json();
     setPosts((current) => [data.article ?? post, ...current]);
+    return true;
   };
 
   const updatePost = async (slug: string, updated: Partial<Article>) => {
@@ -127,19 +135,27 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     setPosts((current) => current.filter((item) => item.slug !== slug));
   };
 
-  const addCategory = async (category: Category) => {
-    const res = await fetch("/api/categories", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(category),
-    });
+  const addCategory = async (category: Category): Promise<boolean> => {
+    let res: Response;
+    try {
+      res = await fetch("/api/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(category),
+      });
+    } catch (error) {
+      console.error("Failed to create category in database:", error);
+      toast.error("Failed to create category in database");
+      return false;
+    }
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
       toast.error(err.error ?? "Failed to create category in database");
-      return;
+      return false;
     }
     const data = await res.json();
     setCategories((current) => [data.category ?? category, ...current]);
+    return true;
   };
 
   const updateCategory = (slug: string, updated: Partial<Category>) => {

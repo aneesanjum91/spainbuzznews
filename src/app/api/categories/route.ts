@@ -30,7 +30,10 @@ export async function POST(req: Request) {
     const body = await req.json();
     const conn = await connectDB();
     if (!conn) {
-      return NextResponse.json({ category: body, mode: "local" }, { status: 201 });
+      return NextResponse.json(
+        { error: "Database is disabled; categories cannot be saved." },
+        { status: 503 },
+      );
     }
 
     const exists = await CategoryModel.findOne({ slug: body.slug }).lean();

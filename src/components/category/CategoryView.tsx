@@ -9,9 +9,8 @@ import { CategoryCarousel } from "./CategoryCarousel";
 import { LiveAdSlot } from "@/components/shared/LiveAdSlot";
 
 export function CategoryView({ category, articles }: { category: Category; articles: Article[] }) {
-  const slides = articles.slice(0, 4);
-  const remaining = articles.slice(4, 9);
-  const posts = [...remaining, ...articles.slice(0, Math.max(0, 5 - remaining.length))].slice(0, 5);
+  const slides = articles;
+  const posts = articles;
 
   return (
     <>

@@ -12,7 +12,7 @@ export default function DashboardCategoriesPage() {
   const [color, setColor] = useState("#009eed");
   const [description, setDescription] = useState("");
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!name.trim()) return;
 
@@ -30,18 +30,19 @@ export default function DashboardCategoriesPage() {
       return;
     }
 
-    addCategory({
+    const saved = await addCategory({
       slug: cleanSlug,
       name: name.trim(),
       color,
       count: 0,
       description: description.trim() || `News about ${name.trim()}.`,
     });
+    if (!saved) return;
 
     setName("");
     setSlug("");
     setDescription("");
-    toast.success("Category created in local state.");
+    toast.success("Category saved to database.");
   };
 
   return (
