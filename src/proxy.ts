@@ -3,7 +3,14 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 
 export async function proxy(req: NextRequest) {
-  if (!req.nextUrl.pathname.startsWith("/dashboard")) {
+  const pathname = req.nextUrl.pathname;
+  if (/\.(?:gif|jpe?g|png|svg)$/i.test(pathname)) {
+    const imageUrl = req.nextUrl.clone();
+    imageUrl.pathname = `/api/media/path${pathname}`;
+    return NextResponse.rewrite(imageUrl);
+  }
+
+  if (!pathname.startsWith("/dashboard")) {
     return NextResponse.next();
   }
 
@@ -22,5 +29,15 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*"],
+  matcher: [
+    "/dashboard/:path*",
+    "/assets/:path*",
+    "/images/:path*",
+    "/favicon.png",
+    "/file.svg",
+    "/globe.svg",
+    "/next.svg",
+    "/vercel.svg",
+    "/window.svg",
+  ],
 };

@@ -7,6 +7,7 @@ const MediaSchema = new Schema(
     mimeType: { type: String, required: true },
     size: { type: Number, required: true },
     uploadedBy: { type: String, default: "" },
+    sourcePath: { type: String, unique: true, sparse: true },
   },
   { timestamps: true },
 );

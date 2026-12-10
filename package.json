@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "seed:media": "tsx scripts/seed-media.ts",
+    "migrate:public-images": "tsx scripts/migrate-public-images.ts"
   },
   "dependencies": {
     "@tanstack/react-table": "^8.21.3",

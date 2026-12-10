@@ -31,10 +31,7 @@ export async function GET() {
       return NextResponse.json({ error: "Database disabled" }, { status: 503 });
     }
 
-    const items = await MediaModel.find()
-      .sort({ createdAt: -1 })
-      .limit(200)
-      .lean();
+    const items = await MediaModel.find().sort({ createdAt: -1 }).lean();
 
     return NextResponse.json({
       items: items.map((item) => ({
@@ -44,6 +41,7 @@ export async function GET() {
         size: item.size,
         uploadedAt: item.createdAt,
         url: `/api/media/${item.fileId.toString()}`,
+        sourcePath: item.sourcePath,
       })),
     });
   } catch (error) {

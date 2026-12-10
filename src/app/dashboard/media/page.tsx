@@ -21,6 +21,7 @@ type MediaItem = {
   size?: number;
   uploadedAt?: string;
   url: string;
+  sourcePath?: string;
   source?: "upload" | "post";
   articleTitle?: string;
   category?: string;
@@ -92,7 +93,9 @@ export default function DashboardMediaPage() {
   }, []);
 
   const filteredItems = useMemo(() => {
-    const seenImages = new Set<string>();
+    const seenImages = new Set(
+      items.flatMap((item) => [item.url, item.sourcePath].filter((value): value is string => Boolean(value))),
+    );
     const postImages: MediaItem[] = [];
 
     for (const post of posts) {
