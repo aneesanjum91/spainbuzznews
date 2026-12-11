@@ -361,6 +361,7 @@ function AdRow({
           fallbackSrc="/assets/uploads/2019/09/large-ads.png"
           fallbackAlt="Publicidad"
           imgClassName="ref-ad-image"
+          fullWidth
         />
       </div>
     </section>
@@ -499,11 +500,16 @@ export function HomePage({
         </div>
       </section>
 
-      <LiveAdSlot
-        pageType="homepage"
-        position="in-feed-1"
-        className="mx-auto max-w-[360px] py-4"
-      />
+      <section className="py-4">
+        <div className="home-container">
+          <LiveAdSlot
+            pageType="homepage"
+            position="in-feed-1"
+            className="w-full"
+            fullWidth
+          />
+        </div>
+      </section>
 
       <section className="home-alter mfullcol responsive-col sm-mt0 vc_custom_1568976441812 fashion-section">
         <div className="container">
@@ -525,11 +531,16 @@ export function HomePage({
 
       <VideoSection posts={videoPosts} />
 
-      <LiveAdSlot
-        pageType="homepage"
-        position="in-feed-2"
-        className="mx-auto max-w-[360px] py-4"
-      />
+      <section className="py-4">
+        <div className="home-container">
+          <LiveAdSlot
+            pageType="homepage"
+            position="in-feed-2"
+            className="w-full"
+            fullWidth
+          />
+        </div>
+      </section>
 
       <section className="home-alter ipad-fullwidth vc_custom_1568877659233 categories-section">
         <div className="home-container">

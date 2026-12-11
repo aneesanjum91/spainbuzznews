@@ -74,7 +74,7 @@ export function SiteChrome({
       <LiveAdSlot
         pageType={pageType}
         position="top-leaderboard"
-        className="site-container flex flex-col items-center py-4"
+        className="site-container flex flex-col items-center !pt-5 !pb-1"
         imgClassName="mx-auto max-w-full h-auto block"
       />
       <main className="site-main">{children}</main>

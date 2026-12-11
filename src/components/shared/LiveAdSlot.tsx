@@ -41,6 +41,7 @@ export function LiveAdSlot({
   fallbackAlt = "Publicidad",
   className = "",
   imgClassName = "w-full h-auto block",
+  fullWidth = false,
 }: {
   pageType: "homepage" | "article" | "category" | "website";
   position: string;
@@ -48,6 +49,7 @@ export function LiveAdSlot({
   fallbackAlt?: string;
   className?: string;
   imgClassName?: string;
+  fullWidth?: boolean;
 }) {
   const slotId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const slotKey = `${pageType}:${position}`;
@@ -167,12 +169,14 @@ export function LiveAdSlot({
     "bottom-left": { bottom: 6, left: 6 },
   };
   const frameStyle: CSSProperties = {
-    width: desktop.width,
+    width: fullWidth ? "100%" : desktop.width,
     height: desktop.height,
-    maxWidth: getCssSize(
-      configuredSizing?.desktop?.maxWidth,
-      configuredSizing?.scaleToFit === false ? "none" : "100%",
-    ),
+    maxWidth: fullWidth
+      ? "100%"
+      : getCssSize(
+          configuredSizing?.desktop?.maxWidth,
+          configuredSizing?.scaleToFit === false ? "none" : "100%",
+        ),
     maxHeight: getCssSize(configuredSizing?.desktop?.maxHeight, "none"),
     border:
       borderStyle !== "none"
@@ -192,17 +196,17 @@ export function LiveAdSlot({
       : `
         @media (max-width: 768px) and (min-width: 481px) {
           [data-ad-slot="${slotId}"] .ad-slot-frame {
-            width: ${tablet.width}px !important;
+            width: ${fullWidth ? "100%" : `${tablet.width}px`} !important;
             height: ${tablet.height}px !important;
-            max-width: ${getCssSize(configuredSizing?.tablet?.maxWidth, configuredSizing?.scaleToFit === false ? "none" : "100%")} !important;
+            max-width: ${fullWidth ? "100%" : getCssSize(configuredSizing?.tablet?.maxWidth, configuredSizing?.scaleToFit === false ? "none" : "100%")} !important;
             max-height: ${getCssSize(configuredSizing?.tablet?.maxHeight, "none")} !important;
           }
         }
         @media (max-width: 480px) {
           [data-ad-slot="${slotId}"] .ad-slot-frame {
-            width: ${mobile.width}px !important;
+            width: ${fullWidth ? "100%" : `${mobile.width}px`} !important;
             height: ${mobile.height}px !important;
-            max-width: ${getCssSize(configuredSizing?.mobile?.maxWidth, configuredSizing?.scaleToFit === false ? "none" : "100%")} !important;
+            max-width: ${fullWidth ? "100%" : getCssSize(configuredSizing?.mobile?.maxWidth, configuredSizing?.scaleToFit === false ? "none" : "100%")} !important;
             max-height: ${getCssSize(configuredSizing?.mobile?.maxHeight, "none")} !important;
           }
         }
