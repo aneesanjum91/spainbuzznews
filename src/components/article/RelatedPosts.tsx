@@ -1,9 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import type { Article } from "@/data/articles";
 import { LiveAdSlot } from "@/components/shared/LiveAdSlot";
 
 export function RelatedPosts({ articles }: { articles: Article[] }) {
+  const [hasAd, setHasAd] = useState(false);
   if (articles.length === 0) return null;
+
+  const visibleArticles = articles.slice(0, hasAd ? 2 : 3);
+
   const renderCard = (article: Article) => (
     <article key={article.slug}>
       <Link href={`/${article.slug}`} className="article-related-image">
@@ -25,13 +32,14 @@ export function RelatedPosts({ articles }: { articles: Article[] }) {
         También te puede gustar
       </h2>
       <div className="article-related-grid">
-        {articles.slice(0, 2).map(renderCard)}
+        {visibleArticles.map(renderCard)}
         <LiveAdSlot
           pageType="article"
           position="related-overlay"
           className="article-related-ad"
+          fullWidth
+          onAvailabilityChange={setHasAd}
         />
-        {articles.slice(2, 3).map(renderCard)}
       </div>
     </section>
   );

@@ -29,7 +29,9 @@ export function ArticleSidebar({
             pageType="article"
             position="atf-rectangle"
             fallbackAlt="Publicidad"
+            className="w-full"
             imgClassName="w-full h-auto block"
+            fullWidth
           />
         )}
         <LiveAdSlot
@@ -37,7 +39,9 @@ export function ArticleSidebar({
           position="sidebar-sticky"
           fallbackSrc="/assets/uploads/2019/09/small-ads.png"
           fallbackAlt="Publicidad"
+          className="w-full"
           imgClassName="w-full h-auto block"
+          fullWidth
         />
       </div>
 

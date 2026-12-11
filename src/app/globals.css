@@ -1305,10 +1305,12 @@ select {
 }
 
 .article-sidebar-ad {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   margin-bottom: 34px;
   overflow: hidden;
-  background: #ffffff;
+  background: transparent;
 }
 
 .article-sidebar-ad img {
@@ -1688,6 +1690,29 @@ select {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  align-items: stretch;
+}
+
+.article-related-ad {
+  width: 100%;
+  height: 100%;
+}
+
+.article-related-ad .ad-slot-frame {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.article-related-ad .ad-slot-content > a > div:first-child {
+  height: auto !important;
+  aspect-ratio: 760 / 475;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .article-related-ad .ad-slot-frame {
+    height: 260px !important;
+  }
 }
 
 .article-related-image {

@@ -90,7 +90,7 @@ export function CategoryView({ category, articles }: { category: Category; artic
       <LiveAdSlot
         pageType="category"
         position="bottom-leaderboard"
-        className="site-container mx-auto flex flex-col items-center py-8"
+        className="site-container mx-auto flex flex-col items-center !py-8"
       />
 
       <HomeNewsletterSection />

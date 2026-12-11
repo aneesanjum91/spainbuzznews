@@ -42,6 +42,7 @@ export function LiveAdSlot({
   className = "",
   imgClassName = "w-full h-auto block",
   fullWidth = false,
+  onAvailabilityChange,
 }: {
   pageType: "homepage" | "article" | "category" | "website";
   position: string;
@@ -50,6 +51,7 @@ export function LiveAdSlot({
   className?: string;
   imgClassName?: string;
   fullWidth?: boolean;
+  onAvailabilityChange?: (hasAd: boolean) => void;
 }) {
   const slotId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const slotKey = `${pageType}:${position}`;
@@ -60,6 +62,11 @@ export function LiveAdSlot({
   } | null>(null);
   const [closedSlotKey, setClosedSlotKey] = useState<string | null>(null);
   const ad = adResponse?.slotKey === slotKey ? adResponse.ad : null;
+  const isVisible = Boolean(ad) && closedSlotKey !== slotKey;
+
+  useEffect(() => {
+    onAvailabilityChange?.(isVisible);
+  }, [isVisible, onAvailabilityChange]);
 
   useEffect(() => {
     let active = true;

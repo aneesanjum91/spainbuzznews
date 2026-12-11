@@ -20,7 +20,8 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
                 <LiveAdSlot
                   pageType="article"
                   position="in-content-1"
-                  className="my-6 flex flex-col items-center"
+                  className="my-6 w-full"
+                  fullWidth
                 />
               )}
               {index === inContent2Index && (
