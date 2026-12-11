@@ -10,7 +10,7 @@ export function HomeNewsletterSection() {
       }}
       aria-labelledby="home-newsletter-title"
     >
-      <div className="mx-auto w-full max-w-[1240px] px-[15px]">
+      <div className="home-container mx-auto w-full max-w-[1240px] px-[15px]">
         <h3
           id="home-newsletter-title"
           className="newsletter-title !uppercase"

@@ -532,8 +532,8 @@ export function HomePage({
       />
 
       <section className="home-alter ipad-fullwidth vc_custom_1568877659233 categories-section">
-        <div className="mx-auto w-full max-w-[1240px]">
-          <div className="flex flex-wrap">
+        <div className="home-container">
+          <div className="-mx-[15px] flex flex-wrap">
             <div className="category-split-col w-full px-[15px] pt-[35px] min-[992px]:w-1/3">
               <SportsSection slides={sportSlides} />
             </div>
@@ -548,8 +548,8 @@ export function HomePage({
       </section>
 
       <section className="home-alter ipad-fullwidth vc_custom_1568977057153 world-section">
-        <div className="mx-auto w-full max-w-[1240px]">
-          <div className="flex flex-wrap">
+        <div className="home-container">
+          <div className="-mx-[15px] flex flex-wrap">
             <div className="w-full px-[15px] min-[992px]:w-2/3">
               <WorldSection slides={worldSlides} />
             </div>
@@ -561,8 +561,8 @@ export function HomePage({
       </section>
 
       <section className="home-alter ipad-fullwidth vc_custom_1577784244939 latest-section">
-        <div className="mx-auto w-full max-w-[1240px]">
-          <div className="flex flex-wrap">
+        <div className="home-container">
+          <div className="-mx-[15px] flex flex-wrap">
             <div className="w-full min-[992px]:w-2/3 px-[15px] pt-[35px]">
               <div className="title_bar">
                 <h2

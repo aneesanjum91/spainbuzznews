@@ -47,7 +47,7 @@ export function VideoSection({
       }}
       className="full-news-sec relative w-full bg-[#07151c] bg-center bg-cover bg-no-repeat pt-[46px] pb-5 text-white overflow-x-clip"
     >
-      <div className="mx-auto w-full max-w-[1240px] px-[15px]">
+      <div className="home-container mx-auto w-full max-w-[1240px] px-[15px]">
         <div className="mb-[38px] flex items-center justify-between pr-[6px]">
           <div className="relative inline-block" style={{ zIndex: 1 }}>
             <h2

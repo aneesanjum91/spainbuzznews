@@ -5118,3 +5118,54 @@ select {
     flex: 0 0 100%;
   }
 }
+
+/* ------------------------------------------------------------------
+   Home: every section shares the exact width of the header menu bar
+   (#rs-header .container in components/layout/header.css).
+   Keep these breakpoints in sync with the header container.
+------------------------------------------------------------------- */
+.home-reference-page .container,
+.home-reference-page .home-container {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+@media only screen and (min-width: 576px) {
+  .home-reference-page .container,
+  .home-reference-page .home-container {
+    max-width: 540px;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .home-reference-page .container,
+  .home-reference-page .home-container {
+    max-width: 720px;
+  }
+}
+
+@media only screen and (min-width: 992px) {
+  .home-reference-page .container,
+  .home-reference-page .home-container {
+    max-width: 960px;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .home-reference-page .container,
+  .home-reference-page .home-container {
+    max-width: 1140px;
+  }
+}
+
+@media only screen and (min-width: 1300px) {
+  .home-reference-page .container,
+  .home-reference-page .home-container {
+    max-width: 1240px;
+  }
+}
