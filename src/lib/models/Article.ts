@@ -13,6 +13,7 @@ const ArticleBlockSchema = new Schema(
     src: { type: String },
     alt: { type: String },
     caption: { type: String },
+    wrap: { type: Boolean, default: true },
   },
   { _id: false },
 );

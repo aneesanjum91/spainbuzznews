@@ -5,7 +5,7 @@ export type ArticleBlock =
   | { type: "heading"; text: string; level?: 2 | 3 }
   | { type: "quote"; text: string }
   | { type: "list"; items: string[] }
-  | { type: "image"; src: string; alt: string; caption?: string };
+  | { type: "image"; src: string; alt: string; caption?: string; wrap?: boolean };
 
 export type Article = {
   slug: string;

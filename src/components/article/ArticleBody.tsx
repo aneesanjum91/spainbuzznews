@@ -44,7 +44,14 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
         if (block.type === "quote") return <blockquote key={index}><p>{block.text}</p></blockquote>;
         if (block.type === "image") {
           return (
-            <figure className="article-inline-figure" key={index}>
+            <figure
+              className={
+                block.wrap === false
+                  ? "article-inline-figure article-inline-figure-nowrap"
+                  : "article-inline-figure"
+              }
+              key={index}
+            >
               <img src={block.src} alt={block.alt} loading="lazy" />
               {block.caption && <figcaption>{block.caption}</figcaption>}
             </figure>
