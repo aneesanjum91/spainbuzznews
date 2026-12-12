@@ -4,7 +4,10 @@ import { getToken } from "next-auth/jwt";
 
 export async function proxy(req: NextRequest) {
   const pathname = req.nextUrl.pathname;
-  if (/\.(?:gif|jpe?g|png|svg)$/i.test(pathname)) {
+  if (
+    /\.(?:gif|jpe?g|png|svg)$/i.test(pathname) &&
+    !pathname.startsWith("/assets/theme/")
+  ) {
     const imageUrl = req.nextUrl.clone();
     imageUrl.pathname = `/api/media/path${pathname}`;
     return NextResponse.rewrite(imageUrl);
