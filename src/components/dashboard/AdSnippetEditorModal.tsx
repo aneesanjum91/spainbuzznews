@@ -62,9 +62,14 @@ export type AdSnippetItem = {
     category?: string;
     layout?: "column" | "row";
   };
+  trackingPixels?: {
+    impression?: string;
+    click?: string;
+  };
   analytics?: {
     impressions?: number;
     clicks?: number;
+    closes?: number;
     ctr?: number;
   };
 };

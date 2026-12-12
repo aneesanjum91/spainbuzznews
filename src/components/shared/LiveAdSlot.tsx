@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { X } from "lucide-react";
 import type { AdSnippetItem } from "@/components/dashboard/AdSnippetEditorModal";
 import { POSITION_SIZE_CONFIG } from "@/lib/constants/adSizes";
@@ -63,10 +63,70 @@ export function LiveAdSlot({
   const [closedSlotKey, setClosedSlotKey] = useState<string | null>(null);
   const ad = adResponse?.slotKey === slotKey ? adResponse.ad : null;
   const isVisible = Boolean(ad) && closedSlotKey !== slotKey;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const trackedImpressionIdRef = useRef<string | null>(null);
+
+  const trackAdEvent = useCallback(
+    (adItem: AdSnippetItem, event: "impression" | "click" | "close") => {
+      if (typeof navigator !== "undefined" && navigator.webdriver) return;
+      if (!adItem._id) return;
+
+      const endpoint = `/api/ads/${encodeURIComponent(adItem._id)}/track`;
+      const payload = JSON.stringify({ event });
+
+      if (event === "click" && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
+      } else {
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+
+      const pixelUrl =
+        event === "impression"
+          ? adItem.trackingPixels?.impression
+          : event === "click"
+            ? adItem.trackingPixels?.click
+            : undefined;
+      if (pixelUrl && /^https?:\/\//i.test(pixelUrl)) {
+        fetch(pixelUrl, { mode: "no-cors", keepalive: true }).catch(() => {});
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     onAvailabilityChange?.(isVisible);
   }, [isVisible, onAvailabilityChange]);
+
+  useEffect(() => {
+    if (!isVisible || !ad?._id) return;
+    if (trackedImpressionIdRef.current === ad._id) return;
+    const target = containerRef.current;
+    if (!target || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            if (trackedImpressionIdRef.current !== ad._id) {
+              trackedImpressionIdRef.current = ad._id;
+              trackAdEvent(ad, "impression");
+            }
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.5 },
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [ad, isVisible, trackAdEvent]);
 
   useEffect(() => {
     let active = true;
@@ -247,6 +307,7 @@ export function LiveAdSlot({
 
   return (
     <div
+      ref={containerRef}
       className={`w-full ${isStickyFooter ? "pointer-events-none" : ""} ${className}`}
       data-ad-slot={slotId}
       aria-label={labelText}
@@ -262,7 +323,10 @@ export function LiveAdSlot({
           </span>
         )}
 
-        <div className="ad-slot-content relative flex h-full w-full items-center justify-center overflow-hidden">
+        <div
+          className="ad-slot-content relative flex h-full w-full items-center justify-center overflow-hidden"
+          onClick={() => trackAdEvent(ad, "click")}
+        >
           {ad.templateType === "native_feed" ? (
             <a
               href={ad.nativeContent?.clickThroughUrl || ad.clickThroughUrl || "#"}
@@ -350,7 +414,10 @@ export function LiveAdSlot({
           ad.templateType !== "native_feed" && (
             <button
               type="button"
-              onClick={() => setClosedSlotKey(slotKey)}
+              onClick={() => {
+                trackAdEvent(ad, "close");
+                setClosedSlotKey(slotKey);
+              }}
               className="absolute z-20 rounded-full border border-white/20 bg-black/75 p-1 text-white shadow transition-colors hover:bg-black"
               style={closePositionStyles[closePosition] ?? closePositionStyles["top-right"]}
               aria-label="Cerrar anuncio"

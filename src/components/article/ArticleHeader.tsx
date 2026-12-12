@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Article } from "@/data/articles";
 import { CategoryBadge } from "@/components/shared/CategoryBadge";
-import { PostMeta } from "@/components/shared/PostMeta";
+import { LivePostMeta } from "./LivePostMeta";
 import { ShareBar } from "./ShareBar";
 
 export function ArticleBreadcrumbs({ article }: { article: Article }) {
@@ -29,7 +29,12 @@ export function ArticleHeader({ article }: { article: Article }) {
     <header className="article-header">
       <CategoryBadge slug={article.category} name={article.categoryName} color={article.categoryColor} />
       <h1>{article.title}</h1>
-      <PostMeta author={article.author} date={article.date} views={article.views} />
+      <LivePostMeta
+        slug={article.slug}
+        author={article.author}
+        date={article.date}
+        initialViews={article.views}
+      />
       <ShareBar title={article.title} slug={article.slug} />
       <img className="article-hero" src={article.image} alt={article.title} />
     </header>

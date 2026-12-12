@@ -92,9 +92,11 @@ Spainbuz does **not** require paid third-party AI or search API keys to run.
 | `/api/auth/signup` | `POST` | Public | User registration |
 | `/api/articles` | `GET`, `POST` | `GET` public / `POST` protected | List and create news articles |
 | `/api/articles/[slug]` | `GET`, `PUT`, `DELETE` | `PUT`/`DELETE` protected | Fetch, update, or delete an article by slug |
+| `/api/articles/[slug]/view` | `POST` | Public | Atomically increments and returns live article view count |
 | `/api/categories` | `GET`, `POST` | `GET` public / `POST` protected | List and create categories |
 | `/api/categories/[slug]` | `GET`, `PUT`, `DELETE` | `PUT`/`DELETE` protected | Fetch, update, or delete a category |
 | `/api/ads`, `/api/ads/[id]`, `/api/ads/bulk` | `GET`, `POST`, `PUT`, `DELETE` | `GET` public / mutations protected | Manage live ad slots (`top-leaderboard`, `in-feed-1`, `in-feed-2`, `between-sections-banner`, `sticky-footer`, etc.) |
+| `/api/ads/[id]/track` | `POST` | Public | Atomically increments ad `impressions`, `clicks`, and `closes` |
 | `/api/media`, `/api/media/[id]` | `GET`, `POST`, `DELETE` | `GET`/`POST`/`DELETE` protected | Upload (up to 100 MB) and manage images/videos in MongoDB GridFS |
 | `/api/media/path/[...path]` | `GET` | Public | Serves GridFS/public images rewritten by `src/proxy.ts` |
 | `/api/settings` | `GET`, `PUT` | `GET` public / `PUT` protected | Portal title, description, ticker, comments, and pagination settings |
