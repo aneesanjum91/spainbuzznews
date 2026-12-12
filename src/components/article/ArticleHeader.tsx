@@ -6,13 +6,21 @@ import { ShareBar } from "./ShareBar";
 
 export function ArticleBreadcrumbs({ article }: { article: Article }) {
   return (
-    <div className="breadcrumbs">
+    <section
+      className="category-hero"
+      style={{ borderBottomColor: article.categoryColor }}
+    >
       <div className="site-container">
-        <Link href="/">Inicio</Link> /{" "}
-        <Link href={`/category/${article.category}`}>{article.categoryName}</Link> /{" "}
-        {article.title}
+        <p className="category-hero-title">{article.categoryName}</p>
+        <nav className="category-breadcrumb" aria-label="Ruta de navegación">
+          <Link href="/">Inicio</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/category/${article.category}`}>{article.categoryName}</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{article.title}</span>
+        </nav>
       </div>
-    </div>
+    </section>
   );
 }
 
